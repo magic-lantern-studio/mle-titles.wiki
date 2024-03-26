@@ -1,11 +1,11 @@
 The Hello World Title is a smoke test for Magic Lantern. This page discusses how to build the title and run it using the Magic Lantern Rehearsal Player.
 
 ## Table of Contents
-* [Build the Moving Teapot Title](#build-the-moving-teapot-title)
+* [Build the Hello World Title](#build-the-hello-world-title)
   * [Build Instructions for Linux Platform](#build-instructions-for-linux-platform)
   * [Build Instructions for Windows Platform](#build-instructions-for-windows-platform)
   * [Build Instructions for Qt Platform](#build-instructions-for-qt-platform)
-* [Execute the Moving Teapot Title](#execute-the-moving-teapot-title)
+* [Execute the Hello World Title](#execute-the-hello-world-title)
   * [Execution Instructions for Linux Platform](#execution-instructions-for-linux-platform)
   * [Execution Instructions for Windows Platform](#execution-instructions-for-windows-platform)
   * [Execution Instructions for Qt Platform](#execution-instructions-for-qt-platform)
@@ -27,7 +27,7 @@ TBD
 
 TBD
 
-# Execute the Moving Teapot Title
+# Execute the Hello World Title
 
 ## Execution Instructions for Linux Platform
 
