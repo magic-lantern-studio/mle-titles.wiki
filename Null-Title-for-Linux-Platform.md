@@ -18,6 +18,8 @@ The Null Title Eclipse IDE project can be found in the "_$(MLE_HOME)/Titles/null
 
 ## Generate Title Components
 
+To generate the title components manually, you need to change your working directory to "_$(MLE_HOME)/Titles/null/linux/null/src_".
+
 The following components are generated when mastering the Null Title:
 
 ### Using Null Title Script
