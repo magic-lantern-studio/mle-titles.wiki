@@ -1,4 +1,4 @@
-The Null Title is a smoke test for Magic Lantern. The Null Title exercises a minimal Digital Playprint containing a Stage, a 2D Set and an empty Scene. This page discusses how to build the title and run it using the Magic Lantern Runtime Engine.
+The Null Title is a smoke test for Magic Lantern. The Null Title exercises a minimal Digital Playprint containing a Stage, a 2D Set and an empty Scene. This page discusses how to build the title and run it using the Magic Lantern Runtime Engine on the Linux Platform.
 
 ## Table of Contents
 * [Build the Null Title](#build-the-null-title)
