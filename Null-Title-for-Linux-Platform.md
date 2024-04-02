@@ -14,7 +14,7 @@ Building the Null Title for the Runtime Engine involves mastering the title. The
 
 ## Title Project Structure
 
-The Null Title Eclipse IDE project can be found in the "_$(MLE_HOME)/Titles/null/linux/null_" directory.
+The Null Title Eclipse IDE project can be found in the "_$(MLE_HOME)/Titles/null/linux/null_" directory. A "_gen_" directory will be created during the mastering process; it will contain the the title components required by the mastered title.
 
 ## Generate Title Components
 
@@ -40,7 +40,7 @@ The following components are generated when mastering the Null Title:
 * gen/null.BOM
 * gen/mltables.cxx
 * gen/null.py
-* null.dpp
+* gen/null.dpp
 
 ### Using Null Title Script
 
@@ -99,7 +99,7 @@ This command generates the following files:
 
 #### Generate Digital Platyprint
 ~~~~~
-gendpp -l -s gen -d gen linux ../workprints/null.dwp gen/null.tcl
+gendpp -l -s gen -d gen linux ../workprints/null.dwp gen/null.py
 ~~~~~
 
 # Execute the Null Title
