@@ -37,7 +37,7 @@ The following components are generated when mastering the Null Title:
 * gen/2dSet.chk
 * gen/sceneid.h
 * gen/scene1.chk
-* null.BOM
+* gen/null.BOM
 * null.dpp
 
 ### Using Null Title Script
@@ -75,6 +75,9 @@ This command creates the following files:
 ~~~~~
 genmedia -l -d gen linux ../workprints/null.dwp null.BOM
 ~~~~~
+
+This command creates the following files:
+* gen/null.BOM
 
 #### Generate meta-data for title DPP usage
 ~~~~~
