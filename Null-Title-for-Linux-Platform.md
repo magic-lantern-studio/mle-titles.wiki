@@ -2,6 +2,11 @@ The Null Title is a smoke test for Magic Lantern. The Null Title exercises a min
 
 ## Table of Contents
 * [Build the Null Title](#build-the-null-title)
+  * [Title Project Structure](#title-project-structure)
+  * [Generate Title Components](#generate-title-components)
+    * [Using Null Title Script](#using-null-title-script)
+    * [Using Mastering Tools Directly](#using-mastering-tools-directly)
+      * [Generate Group chunks and meta-data](#generate-group-chunks-and-meta-data)
 * [Execute the Null Title](#execute-the-null-title)
   * [Execution Instructions for Linux Platform](#execution-instructions-for-linux-platform)
   * [Execution Instructions for Windows Platform](#execution-instructions-for-windows-platform)
@@ -47,6 +52,10 @@ The following components are generated when mastering the Null Title:
 ### Using Null Title Script
 
 A Shell script, **master.sh**, is provided in the "_$(MLE_HOME)/Titles/null/linux/null/src_" directory to facilitate the creation of these components.
+
+~~~~~
+./master.sh
+~~~~~
 
 ### Using Mastering Tools Directly
 
