@@ -39,6 +39,7 @@ The following components are generated when mastering the Null Title:
 * gen/scene1.chk
 * gen/null.BOM
 * gen/mltables.cxx
+* gen/null.py
 * null.dpp
 
 ### Using Null Title Script
@@ -88,10 +89,13 @@ gentables -d gen linux ../workprints/null.dwp
 This command creates the following files:
 * gen/mltables.cxx
 
-#### Generate TCL script for Digital Playprint creation
+#### Generate Python script for Digital Playprint creation
 ~~~~~
-genppscript -d gen linux ../workprints/null.dwp null.dpp null.tcl mlchunk
+genppscript -d gen linux ../workprints/null.dwp null.dpp null.py mlchunk
 ~~~~~
+
+This command generates the following files:
+* gen/null.py
 
 #### Generate Digital Platyprint
 ~~~~~
