@@ -31,8 +31,10 @@ export MLE_WORKPRINTS=$MLE_ROOT/include/Parts
 ~~~~~
 
 The following components are generated when mastering the Null Title:
-* actorid.h
-* groupid.h
+* gen/actorid.h
+* gen/groupid.h
+* gen/group1.chk
+* gen/2dSet.chk
 * sceneid.h
 * null.BOM
 * null.dpp
@@ -48,22 +50,40 @@ The following mastering commands require that the "**gen**" directory already ex
 mkdir gen
 ~~~~~
 
-#### Generate Group chunks and meta-data.
+#### Generate Group chunks and meta-data
+~~~~~
 gengroup -l -d gen linux ../workprints/null.dwp actorid.h groupid.h
+~~~~~
 
-#### Generate Scene chunks and meta-data.
+This command creates the following files:
+* gen/actorid.h
+* gen/groupid.h
+* gen/group1.chk
+* gen/2dSet.chk
+
+#### Generate Scene chunks and meta-data
+~~~~~
 genscene -l -d gen linux ../workprints/null.dwp sceneid.h
+~~~~~
 
-#### Generate Media Reference chunks and meta-data.
+#### Generate Media Reference chunks and meta-data
+~~~~~
 genmedia -l -d gen linux ../workprints/null.dwp null.BOM
+~~~~~
 
-#### Generate meta-data for title DPP usage.
+#### Generate meta-data for title DPP usage
+~~~~~
 gentables -d gen linux ../workprints/null.dwp
+~~~~~
 
-#### Generate TCL script for Digital Playprint creation.
+#### Generate TCL script for Digital Playprint creation
+~~~~~
 genppscript -d gen linux ../workprints/null.dwp null.dpp null.tcl mlchunk
+~~~~~
 
-#### Generate Digital Platyprint.
+#### Generate Digital Platyprint
+~~~~~
 gendpp -l -s gen -d gen linux ../workprints/null.dwp gen/null.tcl
+~~~~~
 
 # Execute the Null Title
