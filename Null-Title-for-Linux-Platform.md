@@ -109,4 +109,10 @@ This command generates the following files:
 * gen/mlchunk.h
 * gen/mlchunk.cxx
 
+## Compile the Null Title Application
+
+Once the Null Title components have been generated. The application must be built, utilizing these components.
+
+TBD - Describe how to import the Linux project into the Eclipse IDE
+
 # Execute the Null Title
