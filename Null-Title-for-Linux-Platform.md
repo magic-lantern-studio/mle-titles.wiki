@@ -35,7 +35,8 @@ The following components are generated when mastering the Null Title:
 * gen/groupid.h
 * gen/group1.chk
 * gen/2dSet.chk
-* sceneid.h
+* gen/sceneid.h
+* gen/scene1.chk
 * null.BOM
 * null.dpp
 
@@ -65,6 +66,10 @@ This command creates the following files:
 ~~~~~
 genscene -l -d gen linux ../workprints/null.dwp sceneid.h
 ~~~~~
+
+This command creates the following files:
+* gen/sceneid.h
+* gen/scene1.chk
 
 #### Generate Media Reference chunks and meta-data
 ~~~~~
