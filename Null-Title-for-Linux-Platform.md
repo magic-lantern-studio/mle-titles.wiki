@@ -41,6 +41,8 @@ The following components are generated when mastering the Null Title:
 * gen/mltables.cxx
 * gen/null.py
 * gen/null.dpp
+* gen/mlchunk.h
+* gen/mlchunk.cxx
 
 ### Using Null Title Script
 
@@ -97,9 +99,14 @@ genppscript -d gen linux ../workprints/null.dwp null.dpp null.py mlchunk
 This command generates the following files:
 * gen/null.py
 
-#### Generate Digital Platyprint
+#### Generate Digital Playprint
 ~~~~~
 gendpp -l -s gen -d gen linux ../workprints/null.dwp gen/null.py
 ~~~~~
+
+This command generates the following files:
+* gen/null.dpp
+* gen/mlchunk.h
+* gen/mlchunk.cxx
 
 # Execute the Null Title
