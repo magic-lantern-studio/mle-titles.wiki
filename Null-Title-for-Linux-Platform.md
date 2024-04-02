@@ -18,7 +18,17 @@ The Null Title Eclipse IDE project can be found in the "_$(MLE_HOME)/Titles/null
 
 ## Generate Title Components
 
-To generate the title components manually, you need to change your working directory to "_$(MLE_HOME)/Titles/null/linux/null/src_". Also, make sure that "_$(MLE_ROOT)/bin_" is in your $PATH.
+To generate the title components, you need to change your working directory to "_$(MLE_HOME)/Titles/null/linux/null/src_". 
+
+Also, make sure that "_$(MLE_ROOT)/bin_" is in your $PATH.
+~~~~~
+export PATH=$MLE_ROOT/bin:$PATH
+~~~~~
+
+Set MLE_WORKPRINTS to "_$MLE_ROOT/include/Parts_"
+~~~~~
+export MLE_WORKPRINTS=$MLE_ROOT/include/Parts
+~~~~~
 
 The following components are generated when mastering the Null Title:
 * actorid.h
