@@ -7,6 +7,8 @@ The Null Title is a smoke test for Magic Lantern. The Null Title exercises a min
     * [Using Null Title Script](#using-null-title-script)
     * [Using Mastering Tools Directly](#using-mastering-tools-directly)
       * [Generate Group chunks and meta-data](#generate-group-chunks-and-meta-data)
+      * [Generate Scene chunks and meta-data](#generate-scene-chunks-and-meta-data)
+      * [Generate Media Reference chunks and meta-data](#generate-media-reference-chunks-and-meta-data)
 * [Execute the Null Title](#execute-the-null-title)
   * [Execution Instructions for Linux Platform](#execution-instructions-for-linux-platform)
   * [Execution Instructions for Windows Platform](#execution-instructions-for-windows-platform)
