@@ -43,6 +43,11 @@ A Shell script, **master.sh**, is provided in the "_$(MLE_HOME)/Titles/null/linu
 
 ### Using Mastering Tools Directly
 
+The following mastering commands require that the "**gen**" directory already exists.
+~~~~~
+mkdir gen
+~~~~~
+
 #### Generate Group chunks and meta-data.
 gengroup -l -d gen linux ../workprints/null.dwp actorid.h groupid.h
 
