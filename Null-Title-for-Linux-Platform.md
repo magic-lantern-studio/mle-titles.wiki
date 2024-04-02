@@ -38,6 +38,7 @@ The following components are generated when mastering the Null Title:
 * gen/sceneid.h
 * gen/scene1.chk
 * gen/null.BOM
+* gen/mltables.cxx
 * null.dpp
 
 ### Using Null Title Script
@@ -83,6 +84,9 @@ This command creates the following files:
 ~~~~~
 gentables -d gen linux ../workprints/null.dwp
 ~~~~~
+
+This command creates the following files:
+* gen/mltables.cxx
 
 #### Generate TCL script for Digital Playprint creation
 ~~~~~
