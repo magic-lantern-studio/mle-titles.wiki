@@ -13,11 +13,11 @@ The HelloCube includes the following part implementations:
 
 ## Table of Contents
 
-[Build the Hello Cube Title](#build-the-hello-cube-title)
-  [Build Instructions for Linux Platform](#build-instructions-for-linux-platform)
-  [Execute the Hello Cube Title](#execute-the-hello-cube-title)
-    [Execute from CLI](#execute-from-cli)
-    [Execute from Eclipse IDE](#execute-from-eclipse-ide)
+* [Build the Hello Cube Title](#build-the-hello-cube-title)
+  * [Build Instructions for Linux Platform](#build-instructions-for-linux-platform)
+  * [Execute the Hello Cube Title](#execute-the-hello-cube-title)
+    * [Execute from CLI](#execute-from-cli)
+    * [Execute from Eclipse IDE](#execute-from-eclipse-ide)
 
 # Build the Hello Cube Title
 
