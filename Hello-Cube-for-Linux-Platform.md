@@ -37,6 +37,7 @@ There are two ways to execute the Hello Cube title, either from the Linux comman
 To run from a command shell:
 
 * export LD_LIBRARY_PATH=$MLE_ROOT/lib:$MLE_ROOT/lib/mle/inventor:/usr/local/lib
+* export MLE_WORKPRINTS=$MLE_ROOT/include
 * cd $MLE_HOME/Titles/helloCube/rehearsal
 * run "./build/linux/HelloCube/src/helloCube workprints/HelloCube.dwp"
 * you should see a green cube in a window
