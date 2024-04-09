@@ -13,6 +13,12 @@ The HelloCube includes the following part implementations:
 
 ## Table of Contents
 
+[Build the Hello Cube Title](#build-the-hello-cube-title)
+  [Build Instructions for Linux Platform](#build-instructions-for-linux-platform)
+  [Execute the Hello Cube Title](#execute-the-hello-cube-title)
+    [Execute from CLI](#execute-from-cli)
+    [Execute from Eclipse IDE](#execute-from-eclipse-ide)
+
 # Build the Hello Cube Title
 
 These instructions are used to build the Hello Cube demo.
@@ -24,6 +30,19 @@ To build the Hello Cube demo artifacts for the Linux platform, go to _$MLE_HOME/
 
 # Execute the Hello Cube Title
 
+There are two ways to execute the Hello Cube title, either from the Linux command shell or using the Eclipse IDE.
+
 ## Execute from CLI
 
+To run from a command shell:
+
+* export LD_LIBRARY_PATH=$MLE_ROOT/lib:$MLE_ROOT/lib/mle/inventor:/usr/local/lib
+* cd $MLE_HOME/Titles/helloCube/rehearsal
+* run "./build/linux/HelloCube/src/helloCube workprints/HelloCube.dwp"
+* you should see a green cube.
+
 ## Execute from Eclipse IDE
+
+To execute the title from the Eclipse IDE, you must first create a Run Configuration.
+
+TBD
