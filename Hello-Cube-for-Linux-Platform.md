@@ -41,6 +41,19 @@ To run from a command shell:
 * run "./build/linux/HelloCube/src/helloCube workprints/HelloCube.dwp"
 * you should see a green cube.
 
+### Title Options
+
+The command line options are:
+
+~~~~~
+Syntax:   helloCube [-v] <workprint>
+
+          -v           Be verbose
+          <workprint>  Digital Workprint for title
+
+Function: Execute the helloCube Magic Lantern title.
+~~~~~
+
 ## Execute from Eclipse IDE
 
 To execute the title from the Eclipse IDE, you must first create a Run Configuration.
