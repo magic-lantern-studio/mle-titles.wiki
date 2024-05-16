@@ -1,0 +1,59 @@
+The Moving Teapot Title is a smoke test for Magic Lantern. This page discusses how to build the title and run it using the Magic Lantern Rehearsal Player.
+
+## Table of Contents
+* [Build the Moving Teapot Title](#build-the-moving-teapot-title)
+  * [Build Instructions for Linux Platform](#build-instructions-for-linux-platform)
+  * [Build Instructions for Windows Platform](#build-instructions-for-windows-platform)
+  * [Build Instructions for Qt Platform](#build-instructions-for-qt-platform)
+* [Execute the Moving Teapot Title](#execute-the-moving-teapot-title)
+  * [Execution Instructions for Linux Platform](#execution-instructions-for-linux-platform)
+  * [Execution Instructions for Windows Platform](#execution-instructions-for-windows-platform)
+  * [Execution Instructions for Qt Platform](#execution-instructions-for-qt-platform)
+
+# Build the Moving Teapot Title
+
+These instructions are used to build the Moving Teapot demo for the Rehearsal Player. 
+
+## Build Instructions for Linux Platform
+
+  1. First build the Magic Lantern SDK for the Linux platform (see [SDK Build Environment for Linux Platform](https://github.com/magic-lantern-studio/mle-documentation/wiki/SDK-Build-Environment-for-Linux-Platform)).
+  2. To build the Moving Teapot demo artifacts for the Linux platform, go to _$MLE_HOME/build/linux_. Run "**make -f Makefile.titles mtea_install**". This will build and install the SpinnerActor component to the _$MLE_ROOT/lib/mle/rehearsal_ directory.
+
+## Build Instructions for Windows Platform
+
+  1. Use _$MLE_HOME\Titles\mtea\build\msvc10\mtea.sln_ to build the Moving Teapot demo using Visual Studio 2010. The Rehearsal Player only requires the SpinnerActor component to be built since we will not be executing a mastered title. 
+  2. Building the Moving Teapot Title for the Rehearsal Player does not involve mastering the title. A Digital Playprint, as discussed in _"$MLE_HOME\Titles\mtea\src\Readme.txt"_, is not required. The Rehearsal Player uses the Digital Workprint directly. 
+
+## Build Instructions for Qt Platform
+
+  1. First build the Magic Lantern SDK for the Qt platform (see [SDK Build Environment for Qt Linux Platform](https://github.com/magic-lantern-studio/mle-documentation/wiki/SDK-Build-Environment-for-Qt-Linux-Platform))
+  2. To build the Moving Teapot demo artifacts for the Qt platform, use _$MLE_HOME/Titles/mtea/build/qt/SpinnerActor/SpinnerActor.pro_. This will build the SpinnerActor DSO.
+
+# Execute the Moving Teapot Title
+
+## Execution Instructions for Linux Platform
+
+To run from a command shell:
+
+  1. export LD_LIBRARY_PATH=$MLE_ROOT/lib:$MLE_ROOT/lib/mle/rehearsal:/usr/local/lib
+  2. cd _$MLE_HOME/Titles/mtea/src_
+  3. run _"player mtea.dwp"_
+  4. you should see a rotating teapot with an SGI texture map.
+
+## Execution Instructions for Windows Platform
+
+To run from a command shell: 
+
+  1. Make sure that _$MLE_HOME\bin_ and _$MLE_HOME\bin\rehearsal_ are in your PATH 
+  2. cd _$MLE_HOME\Titles\mtea\src_
+  3. run _"player mtea.dwp"_
+  4. you should see a rotating teapot with an SGI texture map. 
+
+## Execution Instructions for Qt Platform
+
+To run from a command shell:
+
+  1. export LD_LIBRARY_PATH=$MLE_ROOT/lib:$MLE_ROOT/lib/mle/rehearsal:/usr/local/lib
+  2. cd _$MLE_HOME/Titles/mtea/src_
+  3. run _"player mtea.dwp"_
+  4. you should see a rotating teapot with an SGI texture map.
