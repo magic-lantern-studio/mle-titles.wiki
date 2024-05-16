@@ -38,7 +38,7 @@ To run from a command shell:
   1. export LD_LIBRARY_PATH=$MLE_ROOT/lib:$MLE_ROOT/lib/mle/rehearsal:/usr/local/lib
   2. cd _$MLE_HOME/Titles/mtea/src_
   3. run _"player mtea.dwp"_
-  4. you should see a rotating teapot with an SGI texture map.
+  4. you should see a rotating teapot with an SGI texture map
 
 ## Execution Instructions for Windows Platform
 
@@ -47,7 +47,7 @@ To run from a command shell:
   1. Make sure that _$MLE_HOME\bin_ and _$MLE_HOME\bin\rehearsal_ are in your PATH 
   2. cd _$MLE_HOME\Titles\mtea\src_
   3. run _"player mtea.dwp"_
-  4. you should see a rotating teapot with an SGI texture map. 
+  4. you should see a rotating teapot with an SGI texture map
 
 ## Execution Instructions for Qt Platform
 
@@ -56,4 +56,20 @@ To run from a command shell:
   1. export LD_LIBRARY_PATH=$MLE_ROOT/lib:$MLE_ROOT/lib/mle/rehearsal:/usr/local/lib
   2. cd _$MLE_HOME/Titles/mtea/src_
   3. run _"player mtea.dwp"_
-  4. you should see a rotating teapot with an SGI texture map.
+  4. you should see a rotating teapot with an SGI texture map
+
+## Execution Instructions for Eclipse IDE
+
+It is possible to execute the mtea Title from the Eclipse IDE. To do so you will need to create a "Run Configuration". The following images show how to configure the various panels in the Eclipse UI.
+
+### Eclipse Run Configuration - Main Panel
+
+![Run Conficuration Main Panel](https://github.com/magic-lantern-studio/mle-titles/blob/master/Titles/mtea/doc/Mtea_Title_Rehearsal_Player_Eclipse_Run_Configuration_v1.png)
+
+### Eclipse Run Configuration - Arguments Panel
+
+![Run Configuration Arguments Panel](https://github.com/magic-lantern-studio/mle-titles/blob/master/Titles/mtea/doc/Mtea_Title_Rehearsal_Player_Ecipse_Run_Configuration_v2.png)
+
+### Eclipse Run Configuration - Environment Panel
+
+![Run Configuration Environment Panel](https://github.com/magic-lantern-studio/mle-titles/blob/master/Titles/mtea/doc/Mtea_Title_Rehearsal_Player_Eclipse_Run_Configuration_v3.png)
