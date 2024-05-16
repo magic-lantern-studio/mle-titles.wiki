@@ -41,3 +41,19 @@ To run from a command shell:
   2. cd _$MLE_HOME\Titles\null\rehearsal_
   3. run _"player workprints/null.dwp"_
   4. you should see a black screen in a window (the Inventor Stage). 
+
+## Execution Instructions for Eclipse IDE
+
+It is possible to execute the Null Title from the Eclipse IDE. To do so you will need to create a "Run Configuration". The following images show how to configure the various panels in the Eclipse UI.
+
+### Eclipse Run Configuration - Main Panel
+
+![Main Panel Run Configuration](https://github.com/magic-lantern-studio/mle-titles/blob/master/Titles/null/rehearsal/doc/Null_Title_Rehearsal_Player_Eclispe_Run_Configuration_v1.png)
+
+### Eclipse Run Configuration - Arguments Panel
+
+![Arguments Panel Run Configuration](https://github.com/magic-lantern-studio/mle-titles/blob/master/Titles/null/rehearsal/doc/Null_Title_Rehearsal_Player_Eclipse_Run_Configuration_v2.png)
+
+### Eclipse Run Configuration - Environment Panel
+
+![Environment Panel Run Configuration](https://github.com/magic-lantern-studio/mle-titles/blob/master/Titles/null/rehearsal/doc/Null_Title_Rehearsal_Player_Eclipse_Run_Configuration_v3.png)
