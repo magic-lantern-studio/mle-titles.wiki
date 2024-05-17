@@ -4,6 +4,7 @@ The Null Title is a smoke test for Magic Lantern. The Null Title exercises a min
 * [Build the Null Title](#build-the-null-title)
 * [Execute the Null Title](#execute-the-null-title)
   * [Execution Instructions for Linux Platform](#execution-instructions-for-linux-platform)
+  * [Execution Instructions for Qt Platform](#execution-instructions-for-qt-platform)
   * [Execution Instructions for Windows Platform](#execution-instructions-for-windows-platform)
   * [Execution Instructions for Eclipse IDE](#execution-instructions-for-eclipse-ide)
 
@@ -30,6 +31,25 @@ If you see the following DWP error:
 
 >
 > DWP input error: error opening included file $MLE_WORKPRINTS/Parts/sets/workprints/MleIv2dSet.wpf at line 2 of ./workprints/null.dwp
+>
+
+Then set MLE_WORKPRINTS to "export MLE_WORKPRINTS=/opt/MagicLantern/include/"
+
+## Execution Instructions for Qt Platform
+
+To run from a command shell: 
+
+  1. export LD_LIBRARY_PATH=$MLE_ROOT/lib/mle/qt/rehearsal:$MLE_ROOT/lib/mle/rehearsal:$MLE_ROOT/lib:/usr/local/lib
+  2. cd _$MLE_HOME/Titles/null/qt_
+  3. run _"player workprints/null.dwp"_
+  4. you should see a black screen in a window (the Inventor Stage).
+
+### Troubleshooting
+
+If you see the following DWP error:
+
+>
+> DWP input error: error opening included file $MLE_WORKPRINTS/workprints/MleQt2dSet.wpf at line 2 of ./workprints/null.dwp
 >
 
 Then set MLE_WORKPRINTS to "export MLE_WORKPRINTS=/opt/MagicLantern/include/"
