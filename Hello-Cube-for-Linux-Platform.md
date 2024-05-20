@@ -15,9 +15,10 @@ The HelloCube includes the following part implementations:
 
 * [Build the Hello Cube Title](#build-the-hello-cube-title)
   * [Build Instructions for Linux Platform](#build-instructions-for-linux-platform)
-  * [Execute the Hello Cube Title](#execute-the-hello-cube-title)
-    * [Execute from CLI](#execute-from-cli)
-    * [Execute from Eclipse IDE](#execute-from-eclipse-ide)
+  * [Build Instructions for Qt Platform](#build-instructions-for-qt-platform)
+* [Execute the Hello Cube Title](#execute-the-hello-cube-title)
+  * [Execute from CLI](#execute-from-cli)
+  * [Execute from Eclipse IDE](#execute-from-eclipse-ide)
 
 # Build the Hello Cube Title
 
@@ -35,23 +36,27 @@ First build the Magic Lantern SDK for the Qt platform (see [SDK Build Environmen
 
 Second, build the Cube title components. There are four QtCreator projects, one for each component:
 
-* CubeStage - $MLE_HOME/Titles/helloCube/qt/stages/CubeStage/CubeStage.pro
-* CubeSet - $MLE_HOME/Titles/helloCube/qt/sets/CubeSet/CubeSet.pro
-* CubeRole - $MLE_HOME/Titles/helloCube/qt/roles/CubeRole/CubeRole.pro
-* CubeActor - $MLE_HOME/Titles/helloCube/qt/actors/CubeActor/CubeActor.pro
+* CubeStage - _$MLE_HOME/Titles/helloCube/qt/stages/CubeStage/CubeStage.pro_
+* CubeSet - _$MLE_HOME/Titles/helloCube/qt/sets/CubeSet/CubeSet.pro_
+* CubeRole - _$MLE_HOME/Titles/helloCube/qt/roles/CubeRole/CubeRole.pro_
+* CubeActor - _$MLE_HOME/Titles/helloCube/qt/actors/CubeActor/CubeActor.pro_
 
 These projects can be built and installed by changing your directory to _$MLE_HOME/build/linux_. Run "**make -f Makefile.qt <component>**" where <component> is 
 
-* CubeStage_install
-* CubeSet_install
-* CubeRole_install
-* CubeActor_install
+* CubeStage_install - Installs CubeStage in _$MLE_ROOT/lib/mle/qt/inventor_
+* CubeSet_install - Installs CubeSet in _$MLE_ROOT/lib/mle/qt/inventor_
+* CubeRole_install - Installs CubeRole in _$MLE_ROOT/lib/mle/qt/inventor_
+* CubeActor_install - Installs CubeActor in _$MLE_ROOT/lib/mle/qt/inventor_
+
+Third, build the helloCube title
 
 # Execute the Hello Cube Title
 
+## Linux Platform (not using Qt)
+
 There are two ways to execute the Hello Cube title, either from the Linux command shell or using the Eclipse IDE.
 
-## Execute from CLI
+### Execute from CLI
 
 To run from a command shell:
 
@@ -61,7 +66,7 @@ To run from a command shell:
 * run "./build/linux/HelloCube/src/helloCube workprints/HelloCube.dwp"
 * you should see a green cube in a window
 
-### Title Options
+#### Title Options
 
 The command line options are:
 
@@ -74,7 +79,7 @@ Syntax:   helloCube [-v] <workprint>
 Function: Execute the helloCube Magic Lantern title.
 ~~~~~
 
-## Execute from Eclipse IDE
+### Execute from Eclipse IDE
 
 To execute the title from the Eclipse IDE, you must first create a Run Configuration.
 
