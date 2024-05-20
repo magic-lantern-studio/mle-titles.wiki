@@ -28,7 +28,8 @@ These instructions are used to build the Moving Teapot demo for the Rehearsal Pl
 ## Build Instructions for Qt Platform
 
   1. First build the Magic Lantern SDK for the Qt platform (see [SDK Build Environment for Qt Linux Platform](https://github.com/magic-lantern-studio/mle-documentation/wiki/SDK-Build-Environment-for-Qt-Linux-Platform))
-  2. To build the Moving Teapot demo artifacts for the Qt platform, use _$MLE_HOME/Titles/mtea/build/qt/SpinnerActor/SpinnerActor.pro_. This will build the SpinnerActor DSO.
+  2. In addition to [Coin v4.0.0](https://github.com/magic-lantern-studio/coin/wiki/Coin-4.0.0-Build-Instructions-for-Linux) and [SoQt v1.6.0](https://github.com/magic-lantern-studio/soqt/wiki/SoQt-1.6.0-Build-Environment-for-Linux), you will need to build and install [simage v1.8.0](https://github.com/magic-lantern-studio/simage/wiki/simage-1.8.0-Build-Instructions-for-Linux)
+  3. To build the Moving Teapot demo artifacts for the Qt platform, use _$MLE_HOME/Titles/mtea/build/qt/SpinnerActor/SpinnerActor.pro_. This will build the SpinnerActor DSO.
 
 # Execute the Moving Teapot Title
 
