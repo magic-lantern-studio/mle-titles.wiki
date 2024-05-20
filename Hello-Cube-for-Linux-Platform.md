@@ -48,10 +48,11 @@ These projects can be built and installed by changing your directory to _$MLE_HO
 * CubeRole_install - Installs CubeRole in _$MLE_ROOT/lib/mle/qt/inventor_
 * CubeActor_install - Installs CubeActor in _$MLE_ROOT/lib/mle/qt/inventor_
 
-Third, build the helloCube title. Go to _$MLE_HOME/build/linux_. Run "**make -f Makefile.qt helloCube"
+Third, build the helloCube title. Go to _$MLE_HOME/build/linux_. Run "**make -f Makefile.qt helloCube**.
 
 >
-> [!NOTE] This third step will also build the title components. So, technically, you don't need to execute the second step above.
+> [!NOTE]
+> This third step will also build the title components. So, technically, you don't need to execute the second step above.
 >
 
 # Execute the Hello Cube Title
