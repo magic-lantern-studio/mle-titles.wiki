@@ -26,8 +26,17 @@ These instructions are used to build the Hello Cube demo.
 ## Build Instructions for Linux Platform
 
 First build the Magic Lantern SDK for the Linux platform (see [SDK Build Environment for Linux Platform](https://github.com/magic-lantern-studio/mle-documentation/wiki/SDK-Build-Environment-for-Linux-Platform)).
+
 To build the Hello Cube demo artifacts for the Linux platform, go to _$MLE_HOME/build/linux_. Run "**make -f Makefile.titles hellocube_install**". This will build and install the CubeStage, CubeSet, CubeRole and CubeActor components to the _$MLE_ROOT/lib/mle/inventor_ directory.
 
+## Build Instructions for Qt Platform
+
+First build the Magic Lantern SDK for the Qt platform (see [SDK Build Environment for Qt Linux Platform](https://github.com/magic-lantern-studio/mle-documentation/wiki/SDK-Build-Environment-for-Qt-Linux-Platform))
+
+* CubeStage - an Open Inventor stage
+* CubeSet - a 3D set managing the Open Inventor scene graph
+* CubeRole - a 3D role used to render the Open Inventor cube
+* CubeActor - a actor defining the cube's behavior
 # Execute the Hello Cube Title
 
 There are two ways to execute the Hello Cube title, either from the Linux command shell or using the Eclipse IDE.
