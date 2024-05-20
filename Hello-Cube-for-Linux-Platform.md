@@ -41,14 +41,18 @@ Second, build the Cube title components. There are four QtCreator projects, one 
 * CubeRole - _$MLE_HOME/Titles/helloCube/qt/roles/CubeRole/CubeRole.pro_
 * CubeActor - _$MLE_HOME/Titles/helloCube/qt/actors/CubeActor/CubeActor.pro_
 
-These projects can be built and installed by changing your directory to _$MLE_HOME/build/linux_. Run "**make -f Makefile.qt <component>**" where <component> is 
+These projects can be built and installed by changing your directory to _$MLE_HOME/build/linux_. Run "**make -f Makefile.qt \<component\>**" where \<component\> is 
 
 * CubeStage_install - Installs CubeStage in _$MLE_ROOT/lib/mle/qt/inventor_
 * CubeSet_install - Installs CubeSet in _$MLE_ROOT/lib/mle/qt/inventor_
 * CubeRole_install - Installs CubeRole in _$MLE_ROOT/lib/mle/qt/inventor_
 * CubeActor_install - Installs CubeActor in _$MLE_ROOT/lib/mle/qt/inventor_
 
-Third, build the helloCube title
+Third, build the helloCube title. Go to _$MLE_HOME/build/linux_. Run "**make -f Makefile.qt helloCube"
+
+>
+> [!NOTE] This third step will also build the title components. So, technically, you don't need to execute the second step above.
+>
 
 # Execute the Hello Cube Title
 
