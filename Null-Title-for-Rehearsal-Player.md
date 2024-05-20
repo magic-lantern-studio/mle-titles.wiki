@@ -41,7 +41,7 @@ To run from a command shell:
 
   1. export LD_LIBRARY_PATH=$MLE_ROOT/lib/mle/qt/rehearsal:$MLE_ROOT/lib/mle/rehearsal:$MLE_ROOT/lib:/usr/local/lib
   2. cd _$MLE_HOME/Titles/null/qt_
-  3. run _"player workprints/null.dwp"_
+  3. run _"mleplayer workprints/null.dwp"_
   4. you should see a black screen in a window (the Inventor Stage).
 
 ### Troubleshooting
