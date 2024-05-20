@@ -52,7 +52,7 @@ Third, build the helloCube title. Go to _$MLE_HOME/build/linux_. Run "**make -f 
 
 >
 > [!NOTE]
-> This third step will also build the title components. So, technically, you don't need to execute the second step above.
+> This third step will also build and install the title components. So, technically, you don't need to execute the second step above.
 >
 
 # Execute the Hello Cube Title
