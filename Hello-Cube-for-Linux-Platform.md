@@ -33,10 +33,13 @@ To build the Hello Cube demo artifacts for the Linux platform, go to _$MLE_HOME/
 
 First build the Magic Lantern SDK for the Qt platform (see [SDK Build Environment for Qt Linux Platform](https://github.com/magic-lantern-studio/mle-documentation/wiki/SDK-Build-Environment-for-Qt-Linux-Platform))
 
-* CubeStage - an Open Inventor stage
-* CubeSet - a 3D set managing the Open Inventor scene graph
-* CubeRole - a 3D role used to render the Open Inventor cube
-* CubeActor - a actor defining the cube's behavior
+Second, build the Cube title components. There are four QtCreator projects, one for each component:
+
+* CubeStage - $MLE_HOME/Titles/helloCube/qt/stages/CubeStage/CubeStage.pro
+* CubeSet - $MLE_HOME/Titles/helloCube/qt/sets/CubeSet/CubeSet.pro
+* CubeRole - $MLE_HOME/Titles/helloCube/qt/roles/CubeRole/CubeRole.pro
+* CubeActor - $MLE_HOME/Titles/helloCube/qt/actors/CubeActor/CubeActor.pro
+
 # Execute the Hello Cube Title
 
 There are two ways to execute the Hello Cube title, either from the Linux command shell or using the Eclipse IDE.
@@ -67,5 +70,9 @@ Function: Execute the helloCube Magic Lantern title.
 ## Execute from Eclipse IDE
 
 To execute the title from the Eclipse IDE, you must first create a Run Configuration.
+
+TBD
+
+## Execute from QtCreator Run UI
 
 TBD
