@@ -40,6 +40,13 @@ Second, build the Cube title components. There are four QtCreator projects, one 
 * CubeRole - $MLE_HOME/Titles/helloCube/qt/roles/CubeRole/CubeRole.pro
 * CubeActor - $MLE_HOME/Titles/helloCube/qt/actors/CubeActor/CubeActor.pro
 
+These projects can be built and installed by changing your directory to _$MLE_HOME/build/linux_. Run "**make -f Makefile.qt <component>**" where <component> is 
+
+* CubeStage_install
+* CubeSet_install
+* CubeRole_install
+* CubeActor_install
+
 # Execute the Hello Cube Title
 
 There are two ways to execute the Hello Cube title, either from the Linux command shell or using the Eclipse IDE.
