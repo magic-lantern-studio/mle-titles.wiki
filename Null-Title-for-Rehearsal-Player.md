@@ -58,9 +58,9 @@ Then set MLE_WORKPRINTS to "export MLE_WORKPRINTS=/opt/MagicLantern/include/"
 
 To run from a command shell: 
 
-  1. Make sure that %COINDIR%\bin, _$MLE_HOME\bin64_ and _$MLE_HOME\bin64\rehearsal_ are in your PATH 
-  2. cd _$MLE_HOME\Titles\null\rehearsal_
-  3. run _"player workprints/null.dwp"_
+  1. Make sure that %COINDIR%\bin, _%MLE_ROOT%\bin64_ and _%MLE_ROOT%\bin64\rehearsal_ are in your PATH 
+  2. cd _%MLE_HOME%\Titles\null\rehearsal_
+  3. run _"player workprints\null.dwp"_
   4. you should see a black screen in a window (the Inventor Stage). 
 
 ## Execution Instructions for Eclipse IDE
