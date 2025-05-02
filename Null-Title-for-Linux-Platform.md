@@ -140,3 +140,17 @@ The title can be executed from the Eclipse IDE; however you first have to create
 
 To fix this, open the Run Configuration with "_Run->Run Configurations..._" and set the **LD_LIBRARY_PATH** Environment variable. You want to set this path to to the **/opt/MagicLantern/lib/mle/runtime:/opt/MagicLantern/lib** where _/opt/MagicLantern_ is the $MLE_ROOT directory.
 
+When you press the **Run** button in the dialog panel the title will load the appropriate Magic Lantern components but still exit without running the application. You will see the following console message:
+
+~~~~~
+Syntax:  null <playprint>
+
+         <playprint>    Digital Playprint generated from null.dwp
+
+Function: Execute the null Magic Lantern title.
+
+An empty stage is displayed.
+~~~~~
+
+The Digital Playprint is configured in the Run Configuration using the **Arguments** tab. Set the "Program arguments" to "src/gen/null.dpp" to reference the generated Digital Playprint, _null.dpp_.
+
