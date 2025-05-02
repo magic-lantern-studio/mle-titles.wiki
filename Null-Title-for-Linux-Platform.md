@@ -128,6 +128,6 @@ This command generates the following files:
 
 Once the Null Title components have been generated. The application must be built, utilizing these components.
 
-TBD - Describe how to import the Linux project into the Eclipse IDE
+The Eclipse project for the Null Title can be found under $MLE_HOME/Titles/null/linux/null. Import this project into the Eclipse IDE to build the title executable.
 
 # Execute the Null Title
