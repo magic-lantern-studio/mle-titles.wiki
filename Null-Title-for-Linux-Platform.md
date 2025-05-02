@@ -156,7 +156,7 @@ Function: Execute the null Magic Lantern title.
 An empty stage is displayed.
 ~~~~~
 
-The Digital Playprint is configured in the Run Configuration using the **Arguments** tab. Set the "Program arguments" to "src/gen/null.dpp" to reference the generated Digital Playprint, _null.dpp_.
+The Digital Playprint is configured in the Run Configuration using the **Arguments** tab. Set the "**Program arguments**" to "_src/gen/null.dpp_" to reference the generated Digital Playprint, _null.dpp_.
 
 ![Eclipse Run Configuration Arguments Tab](https://github.com/magic-lantern-studio/mle-titles/blob/master/Titles/null/linux/doc/Null-Title_Run-Configuration_Arguments-Tab_20250502.png)
 
