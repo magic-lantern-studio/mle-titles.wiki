@@ -126,7 +126,7 @@ This command generates the following files:
 
 ## Compile the Null Title Application
 
-Once the Null Title components have been generated. The application must be built, utilizing these components.
+Once the Null Title components have been generated, the application must be built, utilizing these generated artifacts.
 
 The Eclipse project for the Null Title can be found under _$MLE_HOME/Titles/null/linux/null_. Import this project into the Eclipse IDE to build the title executable.
 
@@ -138,5 +138,5 @@ The title can be executed from the Eclipse IDE; however you first have to create
 /home/msm/Projects/Github-MagicLantern/mle-titles/Titles/null/linux/null/src/null: error while loading shared libraries: MleIvStage.so.1: cannot open shared object file: No such file or directory
 ~~~~~
 
-To fix this, open the Run Configuration with "_Run->Run Configurations..._" and set the **LD_LIBRARY_PATH** Environment variable. You want to set this path to to the **/opt/MagicLantern/lib/mle/runtime:/opt/MagicLantern/lib** where /opt/MagicLantern is the $MLE_ROOT directory.
+To fix this, open the Run Configuration with "_Run->Run Configurations..._" and set the **LD_LIBRARY_PATH** Environment variable. You want to set this path to to the **/opt/MagicLantern/lib/mle/runtime:/opt/MagicLantern/lib** where _/opt/MagicLantern_ is the $MLE_ROOT directory.
 
