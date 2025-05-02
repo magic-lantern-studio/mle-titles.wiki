@@ -132,4 +132,11 @@ The Eclipse project for the Null Title can be found under _$MLE_HOME/Titles/null
 
 # Execute the Null Title
 
-The title can be executed from the Eclipse IDE, however you first have to create a launch configuration.
+The title can be executed from the Eclipse IDE; however you first have to create a Run Configuration. To set this up, select "_Run->Run As->Local C/C++ Application_" from the Eclipse menu bar. Eclipse will attempt to execute the title but should fail because it does not know where to load the Magic Lantern components. You will see something like:
+
+~~~~~
+/home/msm/Projects/Github-MagicLantern/mle-titles/Titles/null/linux/null/src/null: error while loading shared libraries: MleIvStage.so.1: cannot open shared object file: No such file or directory
+~~~~~
+
+To fix this, open the Run Configuration with "_Run->Run Configurations..._" and set the **LD_LIBRARY_PATH** Environment variable. You want to set this path to to the **/opt/MagicLantern/lib/mle/runtime:/opt/MagicLantern/lib** where /opt/MagicLantern is the $MLE_ROOT directory.
+
