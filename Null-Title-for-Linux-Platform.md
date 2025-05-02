@@ -136,7 +136,13 @@ The title can be executed from the Eclipse IDE; however you first have to create
 /home/msm/Projects/Github-MagicLantern/mle-titles/Titles/null/linux/null/src/null: error while loading shared libraries: MleIvStage.so.1: cannot open shared object file: No such file or directory
 ~~~~~
 
-To fix this, open the Run Configuration with "_Run->Run Configurations..._" and set the **LD_LIBRARY_PATH** Environment variable. You want to set this path to to the **/opt/MagicLantern/lib/mle/runtime:/opt/MagicLantern/lib** where _/opt/MagicLantern_ is the $MLE_ROOT directory.
+To fix this, open the Run Configuration with "_Run->Run Configurations..._". This will open a dialog panel
+
+![Eclipse Run Configuration Main Tab](https://github.com/magic-lantern-studio/mle-titles/blob/master/Titles/null/linux/doc/Null-Title_Run-Configuration_Main-Tab_20250502.png)
+
+Select the **Environment** tab and add the **LD_LIBRARY_PATH** Environment variable. You want to set this path to **/opt/MagicLantern/lib/mle/runtime:/opt/MagicLantern/lib** where _/opt/MagicLantern_ is the $MLE_ROOT directory.
+
+![Eclipse Run Configuration Environment Tab](https://github.com/magic-lantern-studio/mle-titles/blob/master/Titles/null/linux/doc/Null-Title_Run-Configuration_Environment-Tab_20250502.png)
 
 When you press the **Run** button in the dialog panel the title will load the appropriate Magic Lantern components but still exit without running the application. You will see the following console message:
 
@@ -152,3 +158,6 @@ An empty stage is displayed.
 
 The Digital Playprint is configured in the Run Configuration using the **Arguments** tab. Set the "Program arguments" to "src/gen/null.dpp" to reference the generated Digital Playprint, _null.dpp_.
 
+![Eclipse Run Configuration Arguments Tab](https://github.com/magic-lantern-studio/mle-titles/blob/master/Titles/null/linux/doc/Null-Title_Run-Configuration_Arguments-Tab_20250502.png)
+
+Pressing the **Run** button should execute the title and display an empty Stage.
