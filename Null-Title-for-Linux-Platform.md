@@ -15,7 +15,6 @@ The Null Title is a smoke test for Magic Lantern. The Null Title exercises a min
   * [Compile the Null Title Application](#compile-the-null-title-application)
 * [Execute the Null Title](#execute-the-null-title)
   * [Execution Instructions for Linux Platform](#execution-instructions-for-linux-platform)
-  * [Execution Instructions for Windows Platform](#execution-instructions-for-windows-platform)
 
 # Build the Null Title
 
