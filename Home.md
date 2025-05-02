@@ -4,9 +4,10 @@ This wiki provides user and developer documentation for the Magic Lantern Studio
 
 # Available Titles
 
-The following titles (Magic Lantern application) are available:
+The following titles (Magic Lantern applications) are available:
 
 * [Null Title](https://github.com/magic-lantern-studio/mle-titles/wiki/Null-Title-for-Linux-Platform) - Mastered Linux smoke test
+* [Null Title](https://github.com/magic-lantern-studio/mle-titles/wiki/Null-Title-for-Rehearsal-Player) - Rehearsal Player Linux smoke test
 
 # Old Documentation [Deprecated]
 
