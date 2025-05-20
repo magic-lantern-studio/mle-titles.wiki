@@ -27,7 +27,7 @@ The Null Title Eclipse IDE project can be found in the "_$(MLE_HOME)/Titles/null
 
 ## Generate Title Components
 
-To generate the title components, you need to change your working directory to "_$(MLE_HOME)/Titles/null/linux/null/src_". 
+To generate the title components, you need to change your working directory to "_$(MLE_HOME)/Titles/null/gtk/null_". 
 
 Also, make sure that "_$(MLE_ROOT)/bin_" is in your $PATH.
 ~~~~~
@@ -55,7 +55,7 @@ The following components are generated when mastering the Null Title:
 
 ### Using Null Title Script
 
-A Shell script, **master.sh**, is provided in the "_$(MLE_HOME)/Titles/null/linux/null/src_" directory to facilitate the creation of these components.
+A Shell script, **master.sh**, is provided in the "_$(MLE_HOME)/Titles/null/gtk/null_" directory to facilitate the creation of these components.
 
 ~~~~~
 ./master.sh
