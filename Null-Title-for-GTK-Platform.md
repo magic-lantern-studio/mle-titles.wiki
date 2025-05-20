@@ -24,3 +24,39 @@ Building the Null Title for the Runtime Engine involves mastering the title. The
 ## Title Project Structure
 
 The Null Title Eclipse IDE project can be found in the "_$(MLE_HOME)/Titles/null/gtk/null_" directory. A "_gen_" directory will be created during the mastering process; it will contain the the title components required by the mastered title.
+
+## Generate Title Components
+
+To generate the title components, you need to change your working directory to "_$(MLE_HOME)/Titles/null/linux/null/src_". 
+
+Also, make sure that "_$(MLE_ROOT)/bin_" is in your $PATH.
+~~~~~
+export PATH=$MLE_ROOT/bin:$PATH
+~~~~~
+
+Set MLE_WORKPRINTS to "_$MLE_ROOT/include/Parts_"
+~~~~~
+export MLE_WORKPRINTS=$MLE_ROOT/include/Parts
+~~~~~
+
+The following components are generated when mastering the Null Title:
+* gen/actorid.h
+* gen/groupid.h
+* gen/group1.chk
+* gen/2dSet.chk
+* gen/sceneid.h
+* gen/scene1.chk
+* gen/null.BOM
+* gen/mltables.cxx
+* gen/null.py
+* gen/null.dpp
+* gen/mlchunk.h
+* gen/mlchunk.cxx
+
+### Using Null Title Script
+
+A Shell script, **master.sh**, is provided in the "_$(MLE_HOME)/Titles/null/linux/null/src_" directory to facilitate the creation of these components.
+
+~~~~~
+./master.sh
+~~~~~
