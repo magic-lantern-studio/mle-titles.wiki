@@ -60,3 +60,16 @@ A Shell script, **master.sh**, is provided in the "_$(MLE_HOME)/Titles/null/gtk/
 ~~~~~
 ./master.sh
 ~~~~~
+
+## Run CMake
+
+Use cmake to generate a build environment with UNIX Makefiles.
+
+~~~~~
+cmake -Hnull -Bnull_build -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/opt/MagicLantern -DCMAKE_PREFIX_PATH="/opt/MagicLantern"
+~~~~~
+
+This will create a _null_build_ directory containing the build Makefile hierarchy.
+
+>[!Note]
+> To make a Debug version of the build, use -DCMAKE_BUILD_TYPE=Debug
