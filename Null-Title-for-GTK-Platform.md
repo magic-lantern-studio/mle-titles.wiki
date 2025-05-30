@@ -23,7 +23,7 @@ Building the Null Title for the Runtime Engine involves mastering the title. The
 
 ## Title Project Structure
 
-The Null Title Eclipse IDE project can be found in the "_$(MLE_HOME)/Titles/null/gtk/null_" directory. A "_gen_" directory will be created during the mastering process; it will contain the the title components required by the mastered title.
+The Null Title software can be found in the "_$(MLE_HOME)/Titles/null/gtk/null_" directory. A "_gen_" directory will be created during the mastering process; it will contain the the title components required by the mastered title.
 
 ## Generate Title Components
 
