@@ -81,4 +81,23 @@ Project files for the Eclipse IDE can be generated using cmake. Replace the abov
 cmake -Hnull -Bnull_build -G "Eclipse CDT4 - Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/opt/MagicLantern -DCMAKE_PREFIX_PATH="/opt/MagicLantern"
 ~~~~~
 
-This will generate _.project_ and _.cproject_ files for the Eclipse IDE. To use, import the Eclipse project now located in the _null_build_ directory. 
+This will generate _.project_ and _.cproject_ files for the Eclipse IDE. To use, import the Eclipse project now located in the _null_build_ directory.
+
+## Build null
+
+Build the Magic Lantern null title:
+
+~~~~~
+cd runtime_build
+make
+~~~~~
+
+Install null
+
+To install the title, header files and documentation, do the following:
+
+~~~~~
+make install
+~~~~~
+
+The executable will be installed in $MLE_ROOT/bin. The header files will be installed in the $MLE_ROOT/include/mle directory. HTML pages are populated in the $MLE_ROOT/doc/core/html directory. The manual pages are installed into $MLE_ROOT/doc/core/man.
