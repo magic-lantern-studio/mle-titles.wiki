@@ -73,3 +73,12 @@ This will create a _null_build_ directory containing the build Makefile hierarch
 
 >[!Note]
 > To make a Debug version of the build, use -DCMAKE_BUILD_TYPE=Debug
+
+### Eclipse IDE Support
+Project files for the Eclipse IDE can be generated using cmake. Replace the above -G option with **-G "Eclipse CDT4 - Unix Makefiles"**. For example
+
+~~~~~
+cmake -Hnull -Bnull_build -G "Eclipse CDT4 - Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/opt/MagicLantern -DCMAKE_PREFIX_PATH="/opt/MagicLantern"
+~~~~~
+
+This will generate _.project_ and _.cproject_ files for the Eclipse IDE. To use, import the Eclipse project now located in the _null_build_ directory. 
