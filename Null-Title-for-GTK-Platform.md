@@ -101,3 +101,7 @@ make install
 ~~~~~
 
 The executable will be installed in $MLE_ROOT/bin. The header files will be installed in the $MLE_ROOT/include/mle directory. HTML pages are populated in the $MLE_ROOT/doc/core/html directory. The manual pages are installed into $MLE_ROOT/doc/core/man.
+
+# Resources
+
+* [How to configure a C/C++ project with Eclipse and CMake](https://jvgomez.github.io/pages/how-to-configure-a-cc-project-with-eclipse-and-cmake.html)
