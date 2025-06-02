@@ -14,6 +14,21 @@ The Null Title is a smoke test for Magic Lantern. The Null Title exercises a min
       * [Generate Digital Playprint](#generate-digital-playprint)
   * [Compile the Null Title Application](#compile-the-null-title-application)
 * [Execute the Null Title](#execute-the-null-title)
+* [Resources](#resources)
+
+# Dependencies
+
+The Null title for the GTK platform has the following dependencies:
+
+* Magic Lantern Runtime SDK for GTK+ target.
+
+## Additional GTK Modules
+
+To execute the Null title, you will need the additional GTK+ modules:
+
+~~~~~
+sudo apt-get install libcanberra-gtk-module
+~~~~~
 
 # Build the Null Title
 
@@ -101,6 +116,21 @@ make install
 ~~~~~
 
 The executable will be installed in $MLE_ROOT/bin. The header files will be installed in the $MLE_ROOT/include/mle directory. HTML pages are populated in the $MLE_ROOT/doc/core/html directory. The manual pages are installed into $MLE_ROOT/doc/core/man.
+
+# Execute the Null Title
+
+To execute the null title, set the **LD_LIBRARY_PATH** to:
+
+~~~~~
+export LD_LIBRARY_PATH=$MLE_ROOT/lib:$MLE_ROOT/lib/mle/runtime:/usr/lib/x86_64-linux-gnu/gtk-2.0/modules
+~~~~~
+
+Then, change to the directory where the executable was build and run the **null** executable:
+
+~~~~~
+cd null_build
+./null ../null/gen/null.dpp
+~~~~~
 
 # Resources
 
