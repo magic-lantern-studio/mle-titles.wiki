@@ -65,6 +65,8 @@ To run from a command shell:
 
 ### Troubleshooting
 
+#### DWP Input Error
+
 If you see the following DWP error:
 
 >
@@ -72,6 +74,10 @@ If you see the following DWP error:
 >
 
 Then set MLE_WORKPRINTS to "export MLE_WORKPRINTS=$MLE_HOME/include"
+
+#### Debugging in Visual Studio 2022
+
+To use Visual Studio 2022 to debug the title, modify the "_Debugging_" dialog for the Rehearsal Player project. Reference the null title working directory and Digital Workprint. See the following figure:
 
 ## Execution Instructions for Eclipse IDE
 
