@@ -74,7 +74,7 @@ If you see the following DWP error:
 > DWP input error: error opening included file $MLE_WORKPRINTS/Parts/sets/workprints/MleIv2dSet.wpf at line 2 of ./workprints/null.dwp
 >
 
-Then set MLE_WORKPRINTS to "export MLE_WORKPRINTS=$MLE_HOME/include"
+Then set **MLE_WORKPRINTS** to "_export MLE_WORKPRINTS=$MLE_ROOT/include_"
 
 #### Debugging in Visual Studio 2022
 
