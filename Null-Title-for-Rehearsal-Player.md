@@ -6,7 +6,7 @@ The Null Title is a smoke test for Magic Lantern. The Null Title exercises a min
   * [Execution Instructions for Linux Platform](#execution-instructions-for-linux-platform)
   * [Execution Instructions for Qt Platform](#execution-instructions-for-qt-platform)
   * [Execution Instructions for Windows Platform](#execution-instructions-for-windows-platform)
-    * [Troubleshooting](#troubleshooting)
+    * [Troubleshooting in Windows](#troubleshooting-in-windows)
   * [Execution Instructions for Eclipse IDE](#execution-instructions-for-eclipse-ide)
 
 # Build the Null Title
@@ -64,7 +64,7 @@ To run from a command shell:
   3. run _"player workprints\null.dwp"_
   4. you should see a black screen in a window (the Inventor Stage). 
 
-### Troubleshooting
+### Troubleshooting in Windows
 
 #### DWP Input Error
 
