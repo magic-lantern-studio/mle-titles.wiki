@@ -6,6 +6,7 @@ The Null Title is a smoke test for Magic Lantern. The Null Title exercises a min
   * [Execution Instructions for Linux Platform](#execution-instructions-for-linux-platform)
   * [Execution Instructions for Qt Platform](#execution-instructions-for-qt-platform)
   * [Execution Instructions for Windows Platform](#execution-instructions-for-windows-platform)
+    * [Troubleshooting](#troubleshooting)
   * [Execution Instructions for Eclipse IDE](#execution-instructions-for-eclipse-ide)
 
 # Build the Null Title
@@ -78,6 +79,8 @@ Then set MLE_WORKPRINTS to "export MLE_WORKPRINTS=$MLE_HOME/include"
 #### Debugging in Visual Studio 2022
 
 To use Visual Studio 2022 to debug the title, modify the "_Debugging_" dialog for the Rehearsal Player project. Reference the null title working directory and Digital Workprint. See the following figure:
+
+![Properties Panel Debugging Configuration](https://github.com/magic-lantern-studio/mle-titles/blob/master/Titles/null/rehearsal/doc/Null_Title_Rehearsal_Player_VS2022_Debug_Configuration_v1.png)
 
 ## Execution Instructions for Eclipse IDE
 
