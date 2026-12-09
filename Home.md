@@ -22,9 +22,13 @@ The following titles (Magic Lantern applications) are available:
 * [Null Title](https://github.com/magic-lantern-studio/mle-titles/wiki/Null-Title-for-Linux-Platform) - Mastered Linux smoke test
 * [Null Title](https://github.com/magic-lantern-studio/mle-titles/wiki/Null-Title-for-Rehearsal-Player) - Rehearsal Player Linux smoke test
 
-# Building
+# Build Instructions
+
+## Linux Platform
 
 The titles are built with CMake on Linux. See [CMake Build Instructions](CMake-Build-Instructions).
+
+## Windows Platform
 
 # Documentation
 
