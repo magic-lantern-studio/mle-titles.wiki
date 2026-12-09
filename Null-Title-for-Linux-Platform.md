@@ -13,7 +13,11 @@ The Null Title is a smoke test for Magic Lantern. The Null Title exercises a min
       * [Generate Python script for Digital Playprint creation](#generate-python-script-for-digital-playprint-creation)
       * [Generate Digital Playprint](#generate-digital-playprint)
   * [Compile the Null Title Application](#compile-the-null-title-application)
+    * [Using CMake](#using-cmake)
+    * [Using the Eclipse IDE](#using-the-eclipse-ide)
 * [Execute the Null Title](#execute-the-null-title)
+  * [Execute from a Command Shell](#execute-from-a-command-shell)
+  * [Execute from the Eclipse IDE](#execute-from-the-eclipse-ide)
 
 # Build the Null Title
 
@@ -34,9 +38,9 @@ Also, make sure that "_$(MLE_ROOT)/bin_" is in your $PATH.
 export PATH=$MLE_ROOT/bin:$PATH
 ~~~~~
 
-Set MLE_WORKPRINTS to "_$MLE_ROOT/include/Parts_"
+Set MLE_WORKPRINTS to "_$MLE_ROOT/include_". The workprint includes "_$MLE_WORKPRINTS/Parts/sets/workprints/MleIv2dSet.wpf_", which is installed in "_$MLE_ROOT/include/Parts/sets/workprints_".
 ~~~~~
-export MLE_WORKPRINTS=$MLE_ROOT/include/Parts
+export MLE_WORKPRINTS=$MLE_ROOT/include
 ~~~~~
 
 The following components are generated when mastering the Null Title:
@@ -126,9 +130,41 @@ This command generates the following files:
 
 Once the Null Title components have been generated, the application must be built, utilizing these generated artifacts.
 
+The title can be built with CMake, or with the Eclipse project.
+
+### Using CMake
+
+The CMake project in "_$MLE_HOME/Titles/null/linux/null_" masters the workprint with the tools above, in the "_gen_" directory of the build directory, and builds the title from the generated files. The Magic Lantern libraries, the mastering tools and the Inventor Stage must be installed in $MLE_ROOT, and Coin and SoXt must be found (see [CMake Build Instructions](CMake-Build-Instructions)). From the "_mle-titles_" directory:
+~~~~~
+cmake -S Titles/null/linux/null -B build/null \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX=$MLE_ROOT \
+    -DCMAKE_PREFIX_PATH="$MLE_ROOT;$COIN_ROOT;$SOXT_ROOT"
+cmake --build build/null --parallel 4
+cmake --install build/null
+~~~~~
+
+This installs "_null_" and "_null.dpp_" in "_$MLE_ROOT/bin/runtime_".
+
+### Using the Eclipse IDE
+
 The Eclipse project for the Null Title can be found under _$MLE_HOME/Titles/null/linux/null_. Import this project into the Eclipse IDE to build the title executable.
 
 # Execute the Null Title
+
+An X server is needed (use `xvfb-run` if there is none).
+
+## Execute from a Command Shell
+
+After the title has been built with CMake and installed:
+~~~~~
+export LD_LIBRARY_PATH=$MLE_ROOT/lib/runtime:$MLE_ROOT/lib:$COIN_ROOT/lib:$SOXT_ROOT/lib
+$MLE_ROOT/bin/runtime/null $MLE_ROOT/bin/runtime/null.dpp
+~~~~~
+
+The title opens a window with an empty Stage (a black window of 640 by 480 pixels) and waits for events until the window is closed, which ends the title with status 0. It does not use the processor while it waits. It prints its usage when it is run without a Digital Playprint, and an error ("_null ERROR: cannot load the Digital Playprint ..._") and a status other than 0 if the file is missing or is not a Digital Playprint.
+
+## Execute from the Eclipse IDE
 
 The title can be executed from the Eclipse IDE; however you first have to create a Run Configuration. To set this up, select "_Run->Run As->Local C/C++ Application_" from the Eclipse menu bar. Eclipse will attempt to execute the title but should fail because it does not know where to load the Magic Lantern components. You will see something like:
 
@@ -140,7 +176,7 @@ To fix this, open the Run Configuration with "_Run->Run Configurations..._". Thi
 
 ![Eclipse Run Configuration Main Tab](https://github.com/magic-lantern-studio/mle-titles/blob/master/Titles/null/linux/doc/Null-Title_Run-Configuration_Main-Tab_20250502.png)
 
-Select the **Environment** tab and add the **LD_LIBRARY_PATH** Environment variable. You want to set this path to **/opt/MagicLantern/lib/mle/runtime:/opt/MagicLantern/lib** where _/opt/MagicLantern_ is the $MLE_ROOT directory.
+Select the **Environment** tab and add the **LD_LIBRARY_PATH** Environment variable. You want to set this path to **/opt/MagicLantern/lib/runtime:/opt/MagicLantern/lib** where _/opt/MagicLantern_ is the $MLE_ROOT directory.
 
 ![Eclipse Run Configuration Environment Tab](https://github.com/magic-lantern-studio/mle-titles/blob/master/Titles/null/linux/doc/Null-Title_Run-Configuration_Environment-Tab_20250502.png)
 
