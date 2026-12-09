@@ -1,6 +1,6 @@
 This page describes how to build and install the Magic Lantern example titles (`mle-titles`) on Linux using CMake, and how to run them. The Windows, Qt, Java, Android, DirectX and GTK variants are not covered here.
 
-There are four CMake projects:
+There are six CMake projects (the last two are those of the [Test Title](Test-Title-for-Linux-Platform)):
 
 | Project | Builds | Installed in |
 |---------|--------|--------------|
@@ -8,6 +8,8 @@ There are four CMake projects:
 | `Titles/helloCube/rehearsal/build/linux` | the `CubeActor`, `CubeRole`, `CubeSet` and `CubeStage` modules | `$MLE_ROOT/lib/rehearsal` |
 | `Titles/helloWorld/rehearsal/build/linux/HelloWorld` | the `helloWorld` program | `$MLE_ROOT/bin/rehearsal` |
 | `Titles/null/linux/null` | the `null` program and its Digital Playprint `null.dpp` | `$MLE_ROOT/bin/runtime` |
+| `Titles/test/linux/testTitle` | the runtime `testTitle` program and its Digital Playprint `testTitle.dpp` | `$MLE_ROOT/bin/runtime` |
+| `Titles/test/linux/testTitle/rehearsal` | the `TestActor`, `TestRole` and `TestSet` modules | `$MLE_ROOT/lib/rehearsal` |
 
 The modules are loaded by class name by the Rehearsal Player or by the `helloWorld` program, from a Digital Workprint. They are not linked with the Magic Lantern libraries; the program that loads them resolves their symbols. `CubeActor` is linked to `CubeRole`, which it calls.
 
@@ -57,7 +59,9 @@ Build the parts first, then the titles. From the `mle-titles` directory:
 for t in helloWorld/rehearsal/build/linux/LabelWidget:labelWidget \
          helloCube/rehearsal/build/linux:helloCube \
          helloWorld/rehearsal/build/linux/HelloWorld:helloWorld \
-         null/linux/null:null; do
+         null/linux/null:null \
+         test/linux/testTitle:testTitle \
+         test/linux/testTitle/rehearsal:testTitleRehearsal; do
   cmake -S Titles/${t%%:*} -B build/${t##*:} -G "Unix Makefiles" \
       -DCMAKE_BUILD_TYPE=Release \
       -DCMAKE_INSTALL_PREFIX=$MLE_ROOT \

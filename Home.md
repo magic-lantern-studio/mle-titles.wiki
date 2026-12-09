@@ -8,6 +8,7 @@ The following titles (Magic Lantern applications) are available:
 
 * [Null Title](https://github.com/magic-lantern-studio/mle-titles/wiki/Null-Title-for-Linux-Platform) - Mastered Linux smoke test
 * [Null Title](https://github.com/magic-lantern-studio/mle-titles/wiki/Null-Title-for-Rehearsal-Player) - Rehearsal Player Linux smoke test
+* [Test Title](https://github.com/magic-lantern-studio/mle-titles/wiki/Test-Title-for-Linux-Platform) - Rehearsal Player and Runtime Engine title with Actors, Roles and a Set, for the tests
 
 # Continuous Integration
 
