@@ -2,12 +2,26 @@ Welcome to the mle-titles wiki!
 
 This wiki provides user and developer documentation for the Magic Lantern Studio example titles and applications.
 
+# Continuous Integration
+
+CI for Ubuntu 24.04 LTS 64-bit:
+<a href="https://github.com/magic-lantern-studio/mle-titles/actions/workflows/continuous-integration-ubuntu-24.04.yml"><img src="https://github.com/magic-lantern-studio/mle-titles/actions/workflows/continuous-integration-ubuntu-24.04.yml/badge.svg" alt="Build (Ubuntu 24.04)"></a>
+
+CI for Windows 11, Visual Studio 2022:
+<a href="https://github.com/magic-lantern-studio/mle-titles/actions/workflows/continuous-integration-windows-msvc17.yml"><img src="https://github.com/magic-lantern-studio/mle-titles/actions/workflows/continuous-integration-windows-msvc17.yml/badge.svg" alt="Build (Windows, Visual Studio 2022)"></a>
+
+See [Continuous Integration](Continuous-Integration) for what each build does.
+
 # Available Titles
 
 The following titles (Magic Lantern applications) are available:
 
 * [Null Title](https://github.com/magic-lantern-studio/mle-titles/wiki/Null-Title-for-Linux-Platform) - Mastered Linux smoke test
 * [Null Title](https://github.com/magic-lantern-studio/mle-titles/wiki/Null-Title-for-Rehearsal-Player) - Rehearsal Player Linux smoke test
+
+# Building
+
+The titles are built with CMake on Linux. See [CMake Build Instructions](CMake-Build-Instructions).
 
 # Documentation
 
