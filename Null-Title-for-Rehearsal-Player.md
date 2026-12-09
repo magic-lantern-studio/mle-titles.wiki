@@ -13,7 +13,7 @@ The Null Title is a smoke test for Magic Lantern. The Null Title exercises a min
 
 These instructions are used to build the Null demo for the Rehearsal Player. 
 
-  1. Building the Null Title for the Rehearsal Player does not involve mastering the title. The Rehearsal Player uses the Digital Workprint directly. Also, the Null Title does not require any additional Actors in order to execute.
+Building the Null Title for the Rehearsal Player does not involve mastering the title. The Rehearsal Player uses the Digital Workprint directly. Also, the Null Title does not require any additional Actors in order to execute.
 
 # Execute the Null Title
 
