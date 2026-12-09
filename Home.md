@@ -30,6 +30,8 @@ The titles are built with CMake on Linux. See [CMake Build Instructions](CMake-B
 
 ## Windows Platform
 
+TBD
+
 # Documentation
 
 To become familiar with Magic Lantern, begin browsing at [Magic Lantern Documentation](https://github.com/magic-lantern-studio/mle-documentation/wiki/Magic-Lantern-Documentation).
