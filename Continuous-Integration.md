@@ -49,6 +49,34 @@ A memory error, undefined behavior or a leak of Magic Lantern code fails the job
 
 The report is in the summary of the run and in the artifact `mle-titles-coverage`. Nothing fails on the numbers. A program that is killed (a title that a test ends when its time is over) does not write its counts, so lines that only it runs are not counted.
 
+### Coverage results
+
+The line coverage of the sources of the titles and parts, from the run of 9 December 2026 (commit 2b58650, 72 tests): 90.1% of 694 lines.
+
+| Source | Lines | Covered |
+|--------|------:|--------:|
+| helloCube: `CubeActor.cpp` | 82 | 93.9% |
+| helloCube: `CubeRole.cpp` | 41 | 90.2% |
+| helloCube: `CubeSet.cpp` | 75 | 93.3% |
+| helloCube: `CubeStage.cpp` | 91 | 87.9% |
+| helloCube: headers (4 files) | 9 | 100.0% |
+| helloWorld: `helloWorld.cpp` | 39 | 87.2% |
+| helloWorld: `title.cpp` | 62 | 80.6% |
+| helloWorld: `callback.cpp` | 3 | 0.0% |
+| LabelWidget: `LabelWidgetActor.cpp` | 72 | 94.4% |
+| LabelWidget: `LabelWidgetRole.cpp` | 53 | 94.3% |
+| LabelWidget: `LabelWidgetActor.h` | 3 | 100.0% |
+| null: `main.cpp` | 36 | 100.0% |
+| null: `title.cpp` | 60 | 96.7% |
+| null: `callback.cpp` | 3 | 0.0% |
+| Test Title: `TestActor.cpp` | 32 | 71.9% |
+| Test Title: `TestRole.cpp` | 11 | 72.7% |
+| Test Title: `TestSet.cpp` | 9 | 100.0% |
+| Test Title: `TestTitle.h` | 13 | 100.0% |
+| **Total** | **694** | **90.1%** |
+
+The `callback.cpp` files of the titles are not covered: no test makes the event callbacks run. The Test Title is covered less than the other titles because part of its actor (the Digital Workprint flavour that the Rehearsal Player uses for editing) is not exercised. The numbers of a run vary a little with the paths that the tests take; the latest report is in the summary of the newest Coverage run.
+
 To run the sanitizers or the coverage on your own system, follow the steps of the workflow files in `.github/workflows`, with the build commands of [CMake Build Instructions](CMake-Build-Instructions) and `-DCMAKE_CXX_FLAGS` set to the flags above.
 
 ## Windows (Visual Studio 2022)
