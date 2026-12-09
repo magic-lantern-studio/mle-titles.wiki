@@ -10,6 +10,9 @@ CI for Ubuntu 24.04 LTS 64-bit:
 CI for Windows 11, Visual Studio 2022:
 <a href="https://github.com/magic-lantern-studio/mle-titles/actions/workflows/continuous-integration-windows-msvc17.yml"><img src="https://github.com/magic-lantern-studio/mle-titles/actions/workflows/continuous-integration-windows-msvc17.yml/badge.svg" alt="Build (Windows, Visual Studio 2022)"></a>
 
+Unit tests for Ubuntu 24.04 LTS 64-bit:
+<a href="https://github.com/magic-lantern-studio/mle-titles/actions/workflows/unit-tests-ubuntu-24.04.yml"><img src="https://github.com/magic-lantern-studio/mle-titles/actions/workflows/unit-tests-ubuntu-24.04.yml/badge.svg" alt="Unit Tests (Ubuntu 24.04)"></a>
+
 See [Continuous Integration](Continuous-Integration) for what each build does.
 
 # Available Titles
