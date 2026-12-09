@@ -1,4 +1,4 @@
-GitHub Actions is used to perform continuous integration for the mle-titles project. The two builds run on each push to `master`, and can also be started by hand.
+GitHub Actions is used to perform continuous integration for the mle-titles project. The two builds run on each push to `master`, and can also be started by hand. Three more workflows (unit tests, sanitizers and coverage) run after a successful Ubuntu build.
 
 ## Ubuntu 24.04 LTS 64-bit
 
@@ -10,6 +10,8 @@ GitHub Actions is used to perform continuous integration for the mle-titles proj
 2. The HelloCube actor, role, set and stage (`Titles/helloCube/rehearsal/build/linux`).
 3. The HelloWorld title (`Titles/helloWorld/rehearsal/build/linux/HelloWorld`).
 4. The Null runtime title (`Titles/null/linux/null`), whose sources and Digital Playprint are made by the mastering tools.
+5. The runtime variant of the [Test Title](Test-Title-for-Linux-Platform) (`Titles/test/linux/testTitle`), a title with actors, roles and a set, whose workprint is mastered like that of the Null title.
+6. The rehearsal variant of the Test Title (`Titles/test/linux/testTitle/rehearsal`), the modules that the Rehearsal Player loads.
 
 Artifacts: `mle-titles-ubuntu-24.04-Release` and `mle-titles-ubuntu-24.04-Debug`, each holding the installed tree.
 
@@ -25,7 +27,29 @@ The workflow only builds the titles; the unit tests run in a workflow of their o
 2. It builds the tests in `Titles/test/linux/titleTest` with CMake.
 3. It runs them with `ctest` under a virtual X server (`xvfb-run`).
 
-The tests run the programs as a user does, with a time limit, and check their output, their exit status and their window. They cover the Null title: the player playing `null.dwp`, the mastering tools on the workprint (and on workprints that are missing or have an error), and the Null program on its Digital Playprint (its window, its usage and error messages, closing the window, and its use of the processor). See [CMake Build Instructions](CMake-Build-Instructions) to build the titles you test.
+The tests run the programs as a user does, with a time limit, and check their output, their exit status and their window. There are 72 tests, in three groups of programs:
+
+* The titles: the Null title (the player playing `null.dwp`, the mastering tools on the workprint and on workprints that are missing or have an error, and the Null program on its Digital Playprint: its window, usage and error messages, closing the window, and its use of the processor), the HelloWorld title (the program and the player: the window, the label that it shows, closing the window, waiting for events), and the HelloCube title (the cube that it shows, its size and color, closing the window, waiting for events).
+* The Test Title, in both variants: the mastering of its workprint, and the records of the actors, roles and set that the Runtime Engine and the Rehearsal Player make as they play it.
+* The parts, built from their sources into test programs: the LabelWidget actor and role, and the HelloCube actor, role, set and stage. See [CMake Build Instructions](CMake-Build-Instructions) to build the titles you test.
+
+## Sanitizers (Ubuntu 24.04)
+
+<a href="https://github.com/magic-lantern-studio/mle-titles/actions/workflows/sanitizers-ubuntu-24.04.yml"><img src="https://github.com/magic-lantern-studio/mle-titles/actions/workflows/sanitizers-ubuntu-24.04.yml/badge.svg" alt="Sanitizers (Ubuntu 24.04)"></a>
+
+[Sanitizers (Ubuntu 24.04)](https://github.com/magic-lantern-studio/mle-titles/actions/workflows/sanitizers-ubuntu-24.04.yml) runs after a successful Ubuntu build, and can also be started by hand. It downloads the Debug artifacts, as the unit tests do, and then builds with AddressSanitizer and UndefinedBehaviorSanitizer (`-fsanitize=address,undefined`): the Rehearsal Player (from a checkout of mle-players, because the modules that it loads need the sanitizer runtime in the program), the titles and the Test Title, and the unit tests. It runs the unit tests under a virtual X server with the sanitizers on.
+
+A memory error, undefined behavior or a leak of Magic Lantern code fails the job. Only Magic Lantern code is checked: the leaks of Coin, SoXt, X11 and the other libraries that are not Magic Lantern's are left out by `Titles/test/linux/titleTest/lsan.supp`. The vptr check is off, because a module of the player refers to the type information of other modules that it is not linked with.
+
+## Coverage (Ubuntu 24.04)
+
+<a href="https://github.com/magic-lantern-studio/mle-titles/actions/workflows/coverage-ubuntu-24.04.yml"><img src="https://github.com/magic-lantern-studio/mle-titles/actions/workflows/coverage-ubuntu-24.04.yml/badge.svg" alt="Coverage (Ubuntu 24.04)"></a>
+
+[Coverage (Ubuntu 24.04)](https://github.com/magic-lantern-studio/mle-titles/actions/workflows/coverage-ubuntu-24.04.yml) runs after a successful Ubuntu build, and can also be started by hand. It builds the titles, the Test Title and the unit tests with gcov instrumentation (`--coverage`), runs the unit tests, and reports the line coverage of the sources of the titles and parts with `Titles/test/linux/titleTest/coverageReport.py`. A source that is built into several programs is reported once, and a line is covered when any of the programs ran it. The sources of the tests and the files that the mastering tools generate are not reported.
+
+The report is in the summary of the run and in the artifact `mle-titles-coverage`. Nothing fails on the numbers. A program that is killed (a title that a test ends when its time is over) does not write its counts, so lines that only it runs are not counted.
+
+To run the sanitizers or the coverage on your own system, follow the steps of the workflow files in `.github/workflows`, with the build commands of [CMake Build Instructions](CMake-Build-Instructions) and `-DCMAKE_CXX_FLAGS` set to the flags above.
 
 ## Windows (Visual Studio 2022)
 
