@@ -12,10 +12,12 @@ GitHub Actions is used to perform continuous integration for the mle-titles proj
 4. The Null runtime title (`Titles/null/linux/null`), whose sources and Digital Playprint are made by the mastering tools.
 5. The runtime variant of the [Test Title](Test-Title-for-Linux-Platform) (`Titles/test/linux/testTitle`), a title with actors, roles and a set, whose workprint is mastered like that of the Null title.
 6. The rehearsal variant of the Test Title (`Titles/test/linux/testTitle/rehearsal`), the modules that the Rehearsal Player loads.
+7. The `SpinnerActor` of the mtea title (`Titles/mtea/build/linux`), the module that the Rehearsal Player loads to play the [Moving Teapot Title](Moving-Teapot-Title-for-Rehearsal-Player), and its workprints.
+8. The mtea runtime title (`Titles/mtea/linux`): its workprint (`Titles/mtea/src/mtea.dwp`) is mastered for the tags `linux:inventor`, and the program shows the spinning teapot from the Digital Playprint. It is built after the `SpinnerActor`, whose workprints the mastering needs.
 
 Artifacts: `mle-titles-ubuntu-24.04-Release` and `mle-titles-ubuntu-24.04-Debug`, each holding the installed tree.
 
-The workflow only builds the titles; the unit tests run in a workflow of their own (below).
+The workflow only builds the titles; the unit tests run in a workflow of their own (below). The mtea title is built but not tested.
 
 ## Unit Tests (Ubuntu 24.04)
 
@@ -27,10 +29,10 @@ The workflow only builds the titles; the unit tests run in a workflow of their o
 2. It builds the tests in `Titles/test/linux/titleTest` with CMake.
 3. It runs them with `ctest` under a virtual X server (`xvfb-run`).
 
-The tests run the programs as a user does, with a time limit, and check their output, their exit status and their window. There are 72 tests, in three groups of programs:
+The tests run the programs as a user does, with a time limit, and check their output, their exit status and their window. There are 75 tests, in three groups of programs:
 
 * The titles: the Null title (the player playing `null.dwp`, the mastering tools on the workprint and on workprints that are missing or have an error, and the Null program on its Digital Playprint: its window, usage and error messages, closing the window, and its use of the processor), the HelloWorld title (the program and the player: the window, the label that it shows, closing the window, waiting for events), and the HelloCube title (the cube that it shows, its size and color, closing the window, waiting for events).
-* The Test Title, in both variants: the mastering of its workprint, and the records of the actors, roles and set that the Runtime Engine and the Rehearsal Player make as they play it.
+* The Test Title, in both variants: the mastering of its workprint, and the records of the actors, roles and set that the Runtime Engine and the Rehearsal Player make as they play it; and, in the runtime variant, that the loop of the title goes on playing frames, runs the sensors of Coin in each frame and handles an event at once while it plays.
 * The parts, built from their sources into test programs: the LabelWidget actor and role, and the HelloCube actor, role, set and stage. See [CMake Build Instructions](CMake-Build-Instructions) to build the titles you test.
 
 ## Sanitizers (Ubuntu 24.04)
