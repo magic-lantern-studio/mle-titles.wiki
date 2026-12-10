@@ -19,6 +19,7 @@ The runtime title is in the "_Titles/mtea/linux_" directory of mle-titles. It is
 | `src/mtea.dwp` | the Digital Workprint, shared with the Rehearsal Player and the BRender title |
 | `src/spinnera.cxx`, `src/spinnera.h` | the `SpinnerActor`, which turns its model a little in each frame |
 | `media/teapot.iv` | the teapot model, in Open Inventor format |
+| `media/mandrill.rgb` | the texture of the teapot, an SGI RGB image that the model names |
 | `linux/CMakeLists.txt` | masters the workprint and builds the runtime title |
 | `linux/src/main.cpp`, `title.cpp`, `callback.cpp` | the program: it loads the Digital Playprint and runs the title loop |
 | `build/linux/CMakeLists.txt` | the `SpinnerActor` module for the Rehearsal Player, and its workprints |
@@ -40,13 +41,27 @@ The workprint has items for several platforms, chosen by their tags. For `linux:
 
 * The Media Reference `teapot` (`Mle3dModelMediaRef`), whose Linux target is "_../media/teapot.iv_", relative to the "_src_" directory.
 
-The texture of the teapot (`mandrill`) is tagged only for BRender and the Rehearsal Player, so the runtime title draws the teapot without it.
+The texture Media Reference (`mandrill`) is tagged only for BRender and the Rehearsal Player, so the runtime title does not load it. The teapot is textured all the same: "_teapot.iv_" has a `Texture2` node that names "_../media/mandrill.rgb_", and Coin reads that file when it loads the model. Coin reads image files with simage (see [Prerequisites](#prerequisites)); without simage, the teapot is drawn without its texture.
 
 # Build the Moving Teapot Title
 
 ## Prerequisites
 
 The Magic Lantern SDK must be installed in $MLE_ROOT: the Core libraries, the Runtime Engine, the loaders, the mastering tools (mle-core-dpp), and the parts (mle-parts: the Inventor Stage, the 3D Set and Role, the camera and escape actors and the model media reference). Coin, SoXt, Motif and Xt must be found (see [CMake Build Instructions](CMake-Build-Instructions)).
+
+The texture of the teapot needs simage. Coin does not link with simage: it loads "_libsimage.so_" when the title runs, so simage is needed to run the title, not to build it. Use the `magiclantern` branch of the Magic Lantern fork, [magic-lantern-studio/simage](https://github.com/magic-lantern-studio/simage), which also builds with giflib 5.2.2 (the version in Ubuntu 24.04). The image libraries it uses must be installed first (on Ubuntu, `libgif-dev`, `libjpeg-dev`, `libpng-dev`, `libtiff-dev` and `zlib1g-dev`). For example, to build it with images only, without the sound formats:
+~~~~~
+git clone -b magiclantern https://github.com/magic-lantern-studio/simage.git
+cmake -S simage -B simage_build \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX=$SIMAGE_ROOT \
+    -DSIMAGE_BUILD_EXAMPLES=OFF -DSIMAGE_BUILD_TESTS=OFF \
+    -DSIMAGE_LIBSNDFILE_SUPPORT=OFF -DSIMAGE_OGGVORBIS_SUPPORT=OFF
+cmake --build simage_build --parallel 4
+cmake --install simage_build
+~~~~~
+
+Installed in "_/usr/local_" (the default prefix), run `sudo ldconfig` afterwards; installed elsewhere, add "_$SIMAGE_ROOT/lib_" to $LD_LIBRARY_PATH when the title is run.
 
 The workprint includes "_SpinnerActor.wpd_" from "_$MLE_ROOT/include/Titles/mtea/src_", which the `SpinnerActor` build installs. Build and install it first. From the "_mle-titles_" directory:
 ~~~~~
@@ -103,11 +118,11 @@ The title is compiled from `mltables.cxx` and `mlchunk.cxx` with the program and
 
 An X server is needed (use `xvfb-run` if there is none). After the title has been built and installed:
 ~~~~~
-export LD_LIBRARY_PATH=$MLE_ROOT/lib/runtime:$MLE_ROOT/lib:$COIN_ROOT/lib:$SOXT_ROOT/lib
+export LD_LIBRARY_PATH=$MLE_ROOT/lib/runtime:$MLE_ROOT/lib:$COIN_ROOT/lib:$SOXT_ROOT/lib:$SIMAGE_ROOT/lib
 $MLE_ROOT/bin/runtime/mtea $MLE_ROOT/bin/runtime/mtea.dpp
 ~~~~~
 
-The title opens a window of 640 by 480 pixels ("_Magic Lantern - Inventor Stage_") and shows a grey, lit teapot that spins. Closing the window ends the title, as with the Null Title. Run without a Digital Playprint, it prints its usage:
+The title opens a window of 640 by 480 pixels ("_Magic Lantern - Inventor Stage_") and shows a lit, textured teapot that spins. Closing the window ends the title, as with the Null Title. Run without a Digital Playprint, it prints its usage:
 ~~~~~
 Syntax:  mtea <playprint>
 
@@ -118,8 +133,10 @@ Function: Execute the mtea Magic Lantern title.
 A spinning teapot is displayed.
 ~~~~~
 
-The Digital Playprint keeps the absolute path of "_teapot.iv_" from the time it was mastered, so the source tree must stay where it was.
+The Digital Playprint keeps the absolute path of "_teapot.iv_" from the time it was mastered, so the source tree must stay where it was. The texture is found relative to "_teapot.iv_".
+
+To check that Coin finds simage, set `COIN_DEBUG_DL=1`: Coin then prints the libraries it tries to load, and `"libsimage.so" success` when it has loaded simage. Under Xvfb, with Mesa's software OpenGL, the colours of the texture can be drawn wrongly, in stripes of red, green and blue; on a display with hardware OpenGL, the texture looks right.
 
 # Continuous Integration
 
-[Continuous Integration Build (Ubuntu 24.04)](https://github.com/magic-lantern-studio/mle-titles/actions/workflows/continuous-integration-ubuntu-24.04.yml) builds the `SpinnerActor` and then the runtime title, in Release and Debug, and installs them in its artifacts. The title has no tests yet. See [Continuous Integration](Continuous-Integration).
+[Continuous Integration Build (Ubuntu 24.04)](https://github.com/magic-lantern-studio/mle-titles/actions/workflows/continuous-integration-ubuntu-24.04.yml) builds the `SpinnerActor` and then the runtime title, in Release and Debug, and installs them in its artifacts. It also builds simage from the `magiclantern` branch of the fork and runs the installed title for five seconds under Xvfb: Coin must load simage, report no texture error, and the title must still be running when it is stopped. The title has no unit tests yet. See [Continuous Integration](Continuous-Integration).

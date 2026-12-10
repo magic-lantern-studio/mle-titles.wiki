@@ -4,7 +4,7 @@ GitHub Actions is used to perform continuous integration for the mle-titles proj
 
 <a href="https://github.com/magic-lantern-studio/mle-titles/actions/workflows/continuous-integration-ubuntu-24.04.yml"><img src="https://github.com/magic-lantern-studio/mle-titles/actions/workflows/continuous-integration-ubuntu-24.04.yml/badge.svg" alt="Build (Ubuntu 24.04)"></a>
 
-[Continuous Integration Build (Ubuntu 24.04)](https://github.com/magic-lantern-studio/mle-titles/actions/workflows/continuous-integration-ubuntu-24.04.yml) builds the Linux titles with CMake, in Release and Debug. It downloads the newest builds of mle-parts (which include the Core libraries, the Runtime Engine, the mastering tools, all the parts, Coin and SoXt) and mle-loaders (which includes the ATK), and then builds and installs, in this order:
+[Continuous Integration Build (Ubuntu 24.04)](https://github.com/magic-lantern-studio/mle-titles/actions/workflows/continuous-integration-ubuntu-24.04.yml) builds the Linux titles with CMake, in Release and Debug. It downloads the newest builds of mle-parts (which include the Core libraries, the Runtime Engine, the mastering tools, all the parts, Coin and SoXt) and mle-loaders (which includes the ATK). It builds simage from the `magiclantern` branch of [magic-lantern-studio/simage](https://github.com/magic-lantern-studio/simage), with images only, and caches it until the branch changes: Coin loads it when a title runs, to read image files such as the texture of the mtea teapot. It then builds and installs, in this order:
 
 1. The LabelWidget actor and role of the HelloWorld title (`Titles/helloWorld/rehearsal/build/linux/LabelWidget`).
 2. The HelloCube actor, role, set and stage (`Titles/helloCube/rehearsal/build/linux`).
@@ -17,7 +17,7 @@ GitHub Actions is used to perform continuous integration for the mle-titles proj
 
 Artifacts: `mle-titles-ubuntu-24.04-Release` and `mle-titles-ubuntu-24.04-Debug`, each holding the installed tree.
 
-The workflow only builds the titles; the unit tests run in a workflow of their own (below). The mtea title is built but not tested.
+The workflow builds the titles; the unit tests run in a workflow of their own (below). It then runs the installed mtea runtime title for five seconds under Xvfb, with simage and `COIN_DEBUG_DL=1`. The step fails unless Coin loads simage (`"libsimage.so" success`), reports no error or warning about a texture, and the title is still running when it is stopped. The colours of the texture are not checked. The mtea title has no unit tests.
 
 ## Unit Tests (Ubuntu 24.04)
 
