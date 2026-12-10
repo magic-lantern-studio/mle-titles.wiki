@@ -53,29 +53,29 @@ The report is in the summary of the run and in the artifact `mle-titles-coverage
 
 ### Coverage results
 
-The line coverage of the sources of the titles and parts, from the run of 9 December 2026 (commit 2b58650, 72 tests): 90.1% of 694 lines.
+The line coverage of the sources of the titles and parts, from the run of 10 December 2026 (commit 596365b, 75 tests): 90.1% of 765 lines. The mtea title is not in the report: it has no tests.
 
 | Source | Lines | Covered |
 |--------|------:|--------:|
 | helloCube: `CubeActor.cpp` | 82 | 93.9% |
 | helloCube: `CubeRole.cpp` | 41 | 90.2% |
 | helloCube: `CubeSet.cpp` | 75 | 93.3% |
-| helloCube: `CubeStage.cpp` | 91 | 87.9% |
+| helloCube: `CubeStage.cpp` | 110 | 88.2% |
 | helloCube: headers (4 files) | 9 | 100.0% |
 | helloWorld: `helloWorld.cpp` | 39 | 87.2% |
-| helloWorld: `title.cpp` | 62 | 80.6% |
+| helloWorld: `title.cpp` | 84 | 83.3% |
 | helloWorld: `callback.cpp` | 3 | 0.0% |
 | LabelWidget: `LabelWidgetActor.cpp` | 72 | 94.4% |
 | LabelWidget: `LabelWidgetRole.cpp` | 53 | 94.3% |
 | LabelWidget: `LabelWidgetActor.h` | 3 | 100.0% |
 | null: `main.cpp` | 36 | 100.0% |
-| null: `title.cpp` | 60 | 96.7% |
+| null: `title.cpp` | 82 | 95.1% |
 | null: `callback.cpp` | 3 | 0.0% |
 | Test Title: `TestActor.cpp` | 32 | 71.9% |
-| Test Title: `TestRole.cpp` | 11 | 72.7% |
+| Test Title: `TestRole.cpp` | 19 | 78.9% |
 | Test Title: `TestSet.cpp` | 9 | 100.0% |
 | Test Title: `TestTitle.h` | 13 | 100.0% |
-| **Total** | **694** | **90.1%** |
+| **Total** | **765** | **90.1%** |
 
 The `callback.cpp` files of the titles are not covered: no test makes the event callbacks run. The Test Title is covered less than the other titles because part of its actor (the Digital Workprint flavour that the Rehearsal Player uses for editing) is not exercised. The numbers of a run vary a little with the paths that the tests take; the latest report is in the summary of the newest Coverage run.
 
