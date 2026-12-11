@@ -54,7 +54,7 @@ The report is in the summary of the run and in the artifact `mle-titles-coverage
 
 ### Coverage results
 
-The line coverage of the sources of the titles and parts, from the run of 10 December 2026 (commit b5f21ee, 79 tests): 87.4% of 864 lines. The mtea title is not in the report: it has no tests.
+The line coverage of the sources of the titles and parts, from the run of 10 December 2026 (commit 3fb9ed9, 79 tests): 85.9% of 985 lines. The mtea title is not in the report: it has no tests.
 
 | Source | Lines | Covered |
 |--------|------:|--------:|
@@ -72,16 +72,19 @@ The line coverage of the sources of the titles and parts, from the run of 10 Dec
 | LabelWidget: `LabelWidgetActor.cpp` | 72 | 94.4% |
 | LabelWidget: `LabelWidgetRole.cpp` | 53 | 94.3% |
 | LabelWidget: `LabelWidgetActor.h` | 3 | 100.0% |
-| null: `main.cpp` | 36 | 100.0% |
-| null: `title.cpp` | 82 | 93.9% |
+| null: `main.cpp` | 36 | 91.7% |
+| null: `title.cpp` | 82 | 76.8% |
 | null: `callback.cpp` | 3 | 0.0% |
 | Test Title: `TestActor.cpp` | 32 | 71.9% |
 | Test Title: `TestRole.cpp` | 19 | 78.9% |
 | Test Title: `TestSet.cpp` | 9 | 100.0% |
 | Test Title: `TestTitle.h` | 13 | 100.0% |
-| **Total** | **864** | **87.4%** |
+| Test Title: `main.cpp` | 36 | 86.1% |
+| Test Title: `title.cpp` | 82 | 93.9% |
+| Test Title: `callback.cpp` | 3 | 0.0% |
+| **Total** | **985** | **85.9%** |
 
-The `callback.cpp` files of the titles are not covered: no test makes the event callbacks run. The Test Title is covered less than the other titles because part of its actor (the Digital Workprint flavour that the Rehearsal Player uses for editing) is not exercised. The numbers of a run vary a little with the paths that the tests take; the latest report is in the summary of the newest Coverage run.
+The `callback.cpp` files of the titles are not covered: no test makes the event callbacks run. The Test Title is covered less than the other titles because part of its actor (the Digital Workprint flavour that the Rehearsal Player uses for editing) is not exercised. The Test Title has its own copy of the program of the Null title (`main.cpp`, `title.cpp` and `callback.cpp`), so the runs of the Test Title no longer count toward the Null title's sources, whose lines are covered only by the tests of the Null program. The numbers of a run vary a little with the paths that the tests take; the latest report is in the summary of the newest Coverage run.
 
 To run the sanitizers or the coverage on your own system, follow the steps of the workflow files in `.github/workflows`, with the build commands of [CMake Build Instructions](CMake-Build-Instructions) and `-DCMAKE_CXX_FLAGS` set to the flags above.
 

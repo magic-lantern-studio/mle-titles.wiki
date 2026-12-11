@@ -23,6 +23,7 @@ The title is in the "_Titles/test/linux/testTitle_" directory of mle-titles. Unl
 | `src/TestActor.cpp` | `TestActor`, with an integer property `id` |
 | `src/TestRole.cpp` | `TestRole`, a Role that records each frame |
 | `src/TestSet.cpp` | `TestSet`, a Set that records the Roles attached to it |
+| `src/main.cpp`, `src/title.cpp`, `src/callback.cpp`, `src/callback.h` | the program: it loads the Digital Playprint and runs the title loop (a copy of the program of the Null Title) |
 | `CMakeLists.txt` | the runtime variant: masters the workprint and builds the title |
 | `rehearsal/CMakeLists.txt` | the rehearsal variant: builds the Actor, Role and Set as modules |
 
@@ -125,7 +126,7 @@ Building does these steps, which are those of [Null Title for Linux Platform](Nu
 1. `gengroup`, `genscene` and `genmedia` make the id headers (`actorid.h`, `groupid.h`, `sceneid.h`), the chunks (`group1.chk`, `scene1.chk`, `theSet.chk`) and the Bill of Materials (`testTitle.BOM`).
 2. `gentables` makes `mltables.cxx`, the tables of the classes and properties of the title.
 3. `genppscript` makes the script `testTitle.py` and `mlchunk.h` and `mlchunk.cxx`; `gendpp` runs the script and makes the Digital Playprint `testTitle.dpp`.
-4. The title is compiled from the generated files, the Actor, Role and Set, and the `main.cpp`, `title.cpp` and `callback.cpp` of the Null Title, and linked with the Runtime Engine and the Inventor Stage.
+4. The title is compiled from the generated files, the Actor, Role and Set, and the title's own `main.cpp`, `title.cpp` and `callback.cpp` (copied from the Null Title, so the Test Title builds without it), and linked with the Runtime Engine and the Inventor Stage.
 
 `testTitle` and `testTitle.dpp` are installed in "_$MLE_ROOT/bin/runtime_".
 
