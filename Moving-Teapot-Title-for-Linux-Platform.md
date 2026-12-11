@@ -7,6 +7,7 @@ The runtime title is in the "_Titles/mtea/linux_" directory of mle-titles. It is
   * [Digital Workprint](#digital-workprint)
 * [Build the Moving Teapot Title](#build-the-moving-teapot-title)
   * [Prerequisites](#prerequisites)
+  * [Using the Makefile](#using-the-makefile)
   * [Using CMake](#using-cmake)
   * [Mastering the Title](#mastering-the-title)
 * [Execute the Moving Teapot Title](#execute-the-moving-teapot-title)
@@ -63,7 +64,7 @@ cmake --install simage_build
 
 Installed in "_/usr/local_" (the default prefix), run `sudo ldconfig` afterwards; installed elsewhere, add "_$SIMAGE_ROOT/lib_" to $LD_LIBRARY_PATH when the title is run.
 
-The workprint includes "_SpinnerActor.wpd_" from "_$MLE_ROOT/include/Titles/mtea/src_", which the `SpinnerActor` build installs. Build and install it first. From the "_mle-titles_" directory:
+The workprint includes "_SpinnerActor.wpd_" from "_$MLE_ROOT/include/Titles/mtea/src_", which the `SpinnerActor` build installs. Build and install it first (the Makefile below does this for you). From the "_mle-titles_" directory:
 ~~~~~
 cmake -S Titles/mtea/build/linux -B build/mtea \
     -DCMAKE_BUILD_TYPE=Release \
@@ -72,6 +73,15 @@ cmake -S Titles/mtea/build/linux -B build/mtea \
 cmake --build build/mtea --parallel 4
 cmake --install build/mtea
 ~~~~~
+
+## Using the Makefile
+
+Go to "_$MLE_HOME/build/linux_" (mle-core-env) and run:
+~~~~~
+make -f Makefile.titles mteaRuntime_install
+~~~~~
+
+This builds and installs the `SpinnerActor` module and its workprints first (the `mtea_install` targets, in "_Titles/mtea/build/mtea_debug_" and "_mtea_release_"), then masters the workprint and builds the runtime title, in "_Titles/mtea/mteaRuntime_debug_" and "_mteaRuntime_release_". Both are built in Debug and then Release; the Release title is installed last, so it is the one in "_$MLE_ROOT/bin/runtime_". `make -f Makefile.titles mteaRuntime_uninstall` removes the title, and `mtea_uninstall` the `SpinnerActor` module and its workprints; `mteaRuntime_clean` and `mteaRuntime_clobber` clean or remove the build directories. `make -f Makefile.titles install` builds all the Linux titles, this one included. simage is not built by the Makefile: install it as above.
 
 ## Using CMake
 
