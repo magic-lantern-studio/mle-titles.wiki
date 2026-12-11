@@ -1,4 +1,4 @@
-The Null Title is a smoke test for Magic Lantern. The Null Title exercises a minimal Digital Workprint containing a Stage, a 2D Set and an empty Scene. This page discusses how to build the title and run it using the Magic Lantern Rehearsal Player.
+The Null Title is a smoke test for Magic Lantern. The Null Title exercises a minimal Digital Workprint containing a Stage, a 2D Set and an empty Scene. This page discusses how to build the title and run it using the Magic Lantern Rehearsal Player. To master the title and run it with the Runtime Engine instead, see [Null Title for Linux Platform](Null-Title-for-Linux-Platform).
 
 ## Table of Contents
 * [Build the Null Title](#build-the-null-title)
@@ -8,6 +8,7 @@ The Null Title is a smoke test for Magic Lantern. The Null Title exercises a min
   * [Execution Instructions for Windows Platform](#execution-instructions-for-windows-platform)
     * [Troubleshooting in Windows](#troubleshooting-in-windows)
   * [Execution Instructions for Eclipse IDE](#execution-instructions-for-eclipse-ide)
+* [Continuous Integration](#continuous-integration)
 
 # Build the Null Title
 
@@ -15,26 +16,35 @@ These instructions are used to build the Null demo for the Rehearsal Player.
 
 Building the Null Title for the Rehearsal Player does not involve mastering the title. The Rehearsal Player uses the Digital Workprint directly. Also, the Null Title does not require any additional Actors in order to execute.
 
+The workprint is "_Titles/null/rehearsal/workprints/null.dwp_": the Stage `MyStage` (`MleIvStage`) with the 2D Set `2dSet` (`Mle2dSet`, 640 by 480), and the Scene `scene1` with the empty Group `group1`. It includes "_$MLE_WORKPRINTS/Parts/sets/workprints/MleIv2dSet.wpf_", which mle-parts installs in "_$MLE_ROOT/include/Parts/sets/workprints_".
+
+On Linux, nothing of the title itself is built. What it needs is installed with the SDK: the Rehearsal Player ("_$MLE_ROOT/bin/rehearsal/player_", from mle-players), the Inventor Stage and the 2D Set (mle-parts, in "_$MLE_ROOT/lib/rehearsal_"), and the 2D Set workprint (see [CMake Build Instructions](CMake-Build-Instructions)).
+
 # Execute the Null Title
 
 ## Execution Instructions for Linux Platform
 
-To run from a command shell: 
+An X server is needed (use `xvfb-run` if there is none). To run from a command shell:
+~~~~~
+export LD_LIBRARY_PATH=$MLE_ROOT/lib/rehearsal:$MLE_ROOT/lib:$COIN_ROOT/lib:$SOXT_ROOT/lib
+export MLE_WORKPRINTS=$MLE_ROOT/include
+cd $MLE_HOME/Titles/null/rehearsal
+$MLE_ROOT/bin/rehearsal/player workprints/null.dwp
+~~~~~
 
-  1. export LD_LIBRARY_PATH=$MLE_ROOT/lib/mle/rehearsal:$MLE_ROOT/lib:/usr/local/lib
-  2. cd _$MLE_HOME/Titles/null/rehearsal_
-  3. run _"player workprints/null.dwp"_
-  4. you should see a black screen in a window (the Inventor Stage).
+You should see a black window of 640 by 480 pixels ("_Magic Lantern - Inventor Stage_"), the empty Stage. Closing the window ends the player. The workprint is named relative to the current directory: run the player from "_$MLE_HOME/Titles/null/rehearsal_", or give the full path of "_null.dwp_".
 
 ### Troubleshooting
 
-If you see the following DWP error:
+If you see the following DWP error, MLE_WORKPRINTS is not set, or does not name the directory where the Set workprints are installed:
 
 >
 > DWP input error: error opening included file $MLE_WORKPRINTS/Parts/sets/workprints/MleIv2dSet.wpf at line 2 of ./workprints/null.dwp
 >
 
-Then set MLE_WORKPRINTS to "export MLE_WORKPRINTS=/opt/MagicLantern/include/"
+Set it to the "_include_" directory of $MLE_ROOT: `export MLE_WORKPRINTS=$MLE_ROOT/include` (for example _/opt/MagicLantern/include_).
+
+If the player prints "_ERROR: workprints/null.dwp is not a valid workprint file._", the workprint was not found: the player is not running in "_$MLE_HOME/Titles/null/rehearsal_". Change to it, or give the full path of the workprint.
 
 ## Execution Instructions for Qt Platform
 
@@ -97,3 +107,7 @@ It is possible to execute the Null Title from the Eclipse IDE. To do so you will
 ### Eclipse Run Configuration - Environment Panel
 
 ![Environment Panel Run Configuration](https://github.com/magic-lantern-studio/mle-titles/blob/master/Titles/null/rehearsal/doc/Null_Title_Rehearsal_Player_Eclipse_Run_Configuration_v3.png)
+
+# Continuous Integration
+
+The unit tests of mle-titles play this workprint with the Rehearsal Player of mle-players (taken from the artifact of its own CI build): the player must show the window of the Stage, 640 by 480, with no workprint error, and keep it up until it is stopped, and closing the window must end it with status 0. See [Continuous Integration](Continuous-Integration).
