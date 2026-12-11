@@ -13,6 +13,9 @@ The HelloCube includes the following part implementations:
 
 The title is played by the HelloCube program (`helloCube`), which is linked with the stage, set and role, or by the Rehearsal Player, which loads them as modules.
 
+>[!Note]
+> This is not a mastered title (with Digital Playprint). It is a title that can use the Digital Workprint directly.
+
 ## Table of Contents
 
 * [Build the Hello Cube Title](#build-the-hello-cube-title)
