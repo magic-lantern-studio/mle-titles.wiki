@@ -24,7 +24,7 @@ The runtime title is in the "_Titles/mtea/linux_" directory of mle-titles. It is
 | `linux/src/main.cpp`, `title.cpp`, `callback.cpp` | the program: it loads the Digital Playprint and runs the title loop |
 | `build/linux/CMakeLists.txt` | the `SpinnerActor` module for the Rehearsal Player, and its workprints |
 
-The program is that of the [Null Title](Null-Title-for-Linux-Platform), with the `SpinnerActor` compiled in. Its loop handles the X events and Xt timers as soon as they come, plays a frame (the scheduled phases), draws the Stage, and waits until the next frame is due, at 60 frames a second.
+The program, with the `SpinnerActor` compiled in, started from that of the [Null Title](Null-Title-for-Linux-Platform), but the title has its own copy in "_linux/src_": a change to the Null Title's program does not reach it. Its loop handles the X events and Xt timers as soon as they come, plays a frame (the scheduled phases), draws the Stage, and waits until the next frame is due, at 60 frames a second.
 
 ## Digital Workprint
 
