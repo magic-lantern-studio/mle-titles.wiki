@@ -15,6 +15,7 @@ The title is in the "_Titles/helloWorld/rehearsal_" directory of mle-titles.
 * [Execute the Hello World Title](#execute-the-hello-world-title)
   * [Title Options](#title-options)
   * [Execute with the Rehearsal Player](#execute-with-the-rehearsal-player)
+* [Unit Tests](#unit-tests)
 * [Continuous Integration](#continuous-integration)
 
 # The Title
@@ -113,6 +114,30 @@ The Rehearsal Player plays the same workprint, loading the actor and role from "
 ~~~~~
 $MLE_ROOT/bin/rehearsal/player workprints/HelloWorld.dwp
 ~~~~~
+
+# Unit Tests
+
+The unit tests of the title are in "_Titles/test/linux/titleTest_" of mle-titles, with the other tests of the titles: "_testLabelWidget.cxx_" tests the actor and role of the title, and "_testHelloWorld.cxx_" runs the title. There are 25 of them:
+
+| Tests | Number | What they check |
+|-------|-------:|-----------------|
+| `LabelWidgetTest` | 13 | the `LabelWidgetActor` starts with its defaults; its properties (`id`, `position` and `text`, which may be empty) are read back as they are set, and a property that is not known changes nothing; the `LabelWidgetRole` starts with a default label, is attached to its actor, and ignores an attribute that is not known; `init` puts the properties in the scene graph, and a new text or position changes it; an edit of the text or the position reaches the role; the role keeps an empty label when it has no text |
+| `HelloWorld` | 3 | the program and the Rehearsal Player show the label: a window of 640 by 480 pixels whose picture is not blank, with no DWP input error, that plays until it is stopped; a different text in the workprint changes the picture, and the same workprint gives the same picture |
+| `HelloWorldCommandLine` | 6 | the program prints its usage without a workprint, with two, and for an option that is not known; it accepts the `-v` option; it fails on a workprint that does not exist and on one with an error |
+| `HelloWorldEnding` | 3 | closing the window ends the program, and the player; the program waits for events instead of spinning (it uses little of the processor) |
+
+They run the installed program, player and modules, so the SDK (Makefile.cmake) and the titles (Makefile.titles) must be installed in $MLE_ROOT, and they need a display. They are built and run with _Makefile.tests_, from "_$MLE_HOME/build/linux_":
+~~~~
+$ make -f Makefile.tests titles-test_check_release
+~~~~
+
+which builds and installs the Test Title, builds the tests, and runs all of them (use `titles-test_check` for Release and Debug). To run only the Hello World tests, run ctest in the build directory:
+~~~~
+$ cd $MLE_HOME/Titles/test/linux/titleTest_release
+$ ctest -R "LabelWidgetTest|HelloWorld" --output-on-failure
+~~~~
+
+Under Xvfb, prefix the ctest command with `xvfb-run -a -s "-screen 0 1280x1024x24"` (_Makefile.tests_ does this when `xvfb-run` is installed). Run the tests one at a time, as ctest does by default: the ones that take a picture of the window share the display. See [Unit Testing for Linux Platform](https://github.com/magic-lantern-studio/mle-documentation/wiki/Unit-Testing-for-Linux-Platform) for the dependencies and the CMake commands to build the tests by hand, and [Continuous Integration](Continuous-Integration#coverage-results) for how much of the title the tests cover.
 
 # Continuous Integration
 
