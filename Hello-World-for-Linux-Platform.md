@@ -3,7 +3,7 @@ The Hello World Title shows the text "Hello World!" on the 3D Set of an Inventor
 The title is in the "_Titles/helloWorld/rehearsal_" directory of mle-titles.
 
 >[!Note]
-> This is not a mastered title. It is a title that can the Digital Workprint directly.
+> This is not a mastered title (with Digital Playprint). It is a title that can use the Digital Workprint directly.
 
 ## Table of Contents
 * [The Title](#the-title)
