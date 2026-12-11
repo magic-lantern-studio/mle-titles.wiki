@@ -13,11 +13,13 @@ The Null Title is a smoke test for Magic Lantern. The Null Title exercises a min
       * [Generate Python script for Digital Playprint creation](#generate-python-script-for-digital-playprint-creation)
       * [Generate Digital Playprint](#generate-digital-playprint)
   * [Compile the Null Title Application](#compile-the-null-title-application)
+    * [Using the Makefile](#using-the-makefile)
     * [Using CMake](#using-cmake)
     * [Using the Eclipse IDE](#using-the-eclipse-ide)
 * [Execute the Null Title](#execute-the-null-title)
   * [Execute from a Command Shell](#execute-from-a-command-shell)
   * [Execute from the Eclipse IDE](#execute-from-the-eclipse-ide)
+* [Continuous Integration](#continuous-integration)
 
 # Build the Null Title
 
@@ -27,7 +29,18 @@ Building the Null Title for the Runtime Engine involves mastering the title. The
 
 ## Title Project Structure
 
-The Null Title Eclipse IDE project can be found in the "_$(MLE_HOME)/Titles/null/linux/null_" directory. A "_gen_" directory will be created during the mastering process; it will contain the the title components required by the mastered title.
+The Null Title project can be found in the "_$(MLE_HOME)/Titles/null/linux/null_" directory, which is both a CMake and an Eclipse IDE project. A "_gen_" directory will be created during the mastering process; it will contain the the title components required by the mastered title.
+
+| File | Contents |
+|------|----------|
+| `workprints/null.dwp` | the Digital Workprint: the Stage `MyStage` (`MleIvStage`) with the 2D Set `2dSet` (`Mle2dSet`, 640 by 480), and the Scene `scene1` with the empty Group `group1` |
+| `src/main.cpp` | reads the command line, creates the Stage and loads the first Scene |
+| `src/title.cpp` | loads the Digital Playprint and runs the title loop |
+| `src/callback.cpp`, `src/callback.h` | the event that closes the title |
+| `src/master.sh` | masters the workprint (see below) |
+| `CMakeLists.txt` | masters the workprint and builds the title |
+
+The [Test Title](Test-Title-for-Linux-Platform) and the [Moving Teapot Title](Moving-Teapot-Title-for-Linux-Platform) started from this program, but each has its own copy in its "_src_" directory: a change to the Null Title's program does not reach them.
 
 ## Generate Title Components
 
@@ -130,7 +143,16 @@ This command generates the following files:
 
 Once the Null Title components have been generated, the application must be built, utilizing these generated artifacts.
 
-The title can be built with CMake, or with the Eclipse project.
+The title can be built with the Makefile of mle-core-env, with CMake, or with the Eclipse project.
+
+### Using the Makefile
+
+Go to "_$MLE_HOME/build/linux_" (mle-core-env) and run:
+~~~~~
+make -f Makefile.titles null_install
+~~~~~
+
+This masters the workprint and builds the title with CMake, in Debug and then Release, in "_Titles/null/linux/null_debug_" and "_null_release_", and installs "_null_" and "_null.dpp_" in "_$MLE_ROOT/bin/runtime_". The Release title is installed last, so it is the one that stays. `make -f Makefile.titles null_uninstall` removes the installed files, and `null_clean` and `null_clobber` clean or remove the build directories. `make -f Makefile.titles install` builds all the Linux titles, this one included.
 
 ### Using CMake
 
@@ -197,3 +219,7 @@ The Digital Playprint is configured in the Run Configuration using the **Argumen
 ![Eclipse Run Configuration Arguments Tab](https://github.com/magic-lantern-studio/mle-titles/blob/master/Titles/null/linux/doc/Null-Title_Run-Configuration_Arguments-Tab_20250502.png)
 
 Pressing the **Run** button should execute the title and display an empty Stage.
+
+# Continuous Integration
+
+[Continuous Integration Build (Ubuntu 24.04)](https://github.com/magic-lantern-studio/mle-titles/actions/workflows/continuous-integration-ubuntu-24.04.yml) masters the workprint and builds the title, in Release and Debug. The unit tests check the mastering (the files that the tools make from the workprint, and the tools failing on a workprint that is missing or has an error), and the title on its Digital Playprint: its window, closing the window, that it waits for events instead of spinning, its usage without a Digital Playprint or with two, and its error on a file that is missing or is not a Digital Playprint. They also play the rehearsal workprint of the title with the Rehearsal Player (see [Null Title for Rehearsal Player](Null-Title-for-Rehearsal-Player)). See [Continuous Integration](Continuous-Integration).
