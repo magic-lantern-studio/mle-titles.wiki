@@ -1,4 +1,4 @@
-The Moving Teapot Title is a smoke test for Magic Lantern. This page discusses how to build the title and run it using the Magic Lantern Rehearsal Player.
+The Moving Teapot Title is a smoke test for Magic Lantern. This page discusses how to build the title and run it using the Magic Lantern Rehearsal Player. To master the title and run it with the Runtime Engine on Linux instead, see [Moving Teapot Title for Linux Platform](Moving-Teapot-Title-for-Linux-Platform), which also describes the workprint.
 
 ## Table of Contents
 * [Build the Moving Teapot Title](#build-the-moving-teapot-title)
@@ -10,6 +10,7 @@ The Moving Teapot Title is a smoke test for Magic Lantern. This page discusses h
   * [Execution Instructions for Windows Platform](#execution-instructions-for-windows-platform)
   * [Execution Instructions for Qt Platform](#execution-instructions-for-qt-platform)
   * [Execution Instructions for Eclipse IDE](#execution-instructions-for-eclipse-ide)
+* [Continuous Integration](#continuous-integration)
 
 # Build the Moving Teapot Title
 
@@ -18,7 +19,9 @@ These instructions are used to build the Moving Teapot demo for the Rehearsal Pl
 ## Build Instructions for Linux Platform
 
   1. First build the Magic Lantern SDK for the Linux platform (see [SDK Build Environment for Linux Platform](https://github.com/magic-lantern-studio/mle-documentation/wiki/SDK-Build-Environment-for-Linux-Platform)).
-  2. To build the Moving Teapot demo artifacts for the Linux platform, go to _$MLE_HOME/build/linux_. Run "**make -f Makefile.titles mtea_install**". This will build and install the SpinnerActor component to the _$MLE_ROOT/lib/mle/rehearsal_ directory.
+  2. To build the Moving Teapot demo artifacts for the Linux platform, go to _$MLE_HOME/build/linux_. Run "**make -f Makefile.titles mtea_install**". This builds the SpinnerActor with CMake ("_Titles/mtea/build/linux_"), in Release and Debug, and installs it in the _$MLE_ROOT/lib/rehearsal_ directory (_SpinnerActor.so_; the Debug module has the postfix `d`), its header in _$MLE_ROOT/include/mle_, and the workprints that _mtea.dwp_ includes (_SpinnerActor.wpd_ and _SpinnerActor.wpa_) in _$MLE_ROOT/include/Titles/mtea/src_. "**make -f Makefile.titles mtea_uninstall**" removes them. To build it with CMake by hand, see [Moving Teapot Title for Linux Platform](Moving-Teapot-Title-for-Linux-Platform#prerequisites).
+
+The Rehearsal Player ("_$MLE_ROOT/bin/rehearsal/player_") is built and installed with mle-players, and the parts that the workprint uses (the Inventor Stage, the 3D Set and Role, the camera and escape actors, and the model and texture media references) with mle-parts. The texture of the teapot needs simage, which Coin loads when the title runs (see [Prerequisites](Moving-Teapot-Title-for-Linux-Platform#prerequisites)); without it, the teapot is drawn without its texture.
 
 ## Build Instructions for Windows Platform
 
@@ -35,12 +38,17 @@ These instructions are used to build the Moving Teapot demo for the Rehearsal Pl
 
 ## Execution Instructions for Linux Platform
 
-To run from a command shell:
+An X server is needed (use `xvfb-run` if there is none). To run from a command shell:
+~~~~~
+export LD_LIBRARY_PATH=$MLE_ROOT/lib/rehearsal:$MLE_ROOT/lib:$COIN_ROOT/lib:$SOXT_ROOT/lib:$SIMAGE_ROOT/lib
+export MLE_WORKPRINTS=$MLE_ROOT/include
+cd $MLE_HOME/Titles/mtea/src
+$MLE_ROOT/bin/rehearsal/player mtea.dwp
+~~~~~
 
-  1. export LD_LIBRARY_PATH=$MLE_ROOT/lib:$MLE_ROOT/lib/mle/rehearsal:/usr/local/lib
-  2. cd _$MLE_HOME/Titles/mtea/src_
-  3. run _"player mtea.dwp"_
-  4. you should see a rotating teapot with an SGI texture map
+You should see a rotating teapot with an SGI texture map, in a window of 640 by 480 pixels ("_Magic Lantern - Inventor Stage_"). Closing the window ends the player. Run the player from "_Titles/mtea/src_": the workprint names the teapot and its texture relative to that directory. To check that Coin finds simage, set `COIN_DEBUG_DL=1`, as on the [Linux Platform](Moving-Teapot-Title-for-Linux-Platform#execute-the-moving-teapot-title) page.
+
+If the player stops with "_symbol lookup error: ... SpinnerActor.so: undefined symbol: _ZN12MleScheduler10insertFunc..._", the player is a Debug build and the module a Release one: the Debug Runtime Engine has a different `MleScheduler::insertFunc`. Use the Release player.
 
 ## Execution Instructions for Windows Platform
 
@@ -75,3 +83,7 @@ It is possible to execute the mtea Title from the Eclipse IDE. To do so you will
 ### Eclipse Run Configuration - Environment Panel
 
 ![Run Configuration Environment Panel](https://github.com/magic-lantern-studio/mle-titles/blob/master/Titles/mtea/doc/Mtea_Title_Rehearsal_Player_Eclipse_Run_Configuration_v3.png)
+
+# Continuous Integration
+
+[Continuous Integration Build (Ubuntu 24.04)](https://github.com/magic-lantern-studio/mle-titles/actions/workflows/continuous-integration-ubuntu-24.04.yml) builds the SpinnerActor, in Release and Debug, and installs it in its artifacts. No test plays the workprint with the Rehearsal Player yet. See [Continuous Integration](Continuous-Integration).
