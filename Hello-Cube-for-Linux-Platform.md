@@ -1,9 +1,9 @@
 The HelloCube title is an application that displays a green cube.
-It is a standalone application in that it does not use the default
-Magic Lantern SDK parts; such as the MleIvStage, Mle3dSet, Mle3dRole,
-etc. Instead, the title provides an example how to write an application
-from scratch, targeting an Open Inventor platform and reading the
-title contents from a Magic Lantern Digital Workprint.
+It does not use the default Magic Lantern SDK stage and set (MleIvStage,
+Mle3dSet): it has its own, and its role is built on the SDK's Mle3dRole.
+The title provides an example how to write an application from scratch,
+targeting an Open Inventor platform and reading the title contents from
+a Magic Lantern Digital Workprint ("_Titles/helloCube/rehearsal/workprints/HelloCube.dwp_").
 
 The HelloCube includes the following part implementations:
 * CubeStage - an Open Inventor stage
@@ -11,14 +11,18 @@ The HelloCube includes the following part implementations:
 * CubeRole - a 3D role used to render the Open Inventor cube
 * CubeActor - a actor defining the cube's behavior
 
+The title is played by the HelloCube program (`helloCube`), which is linked with the stage, set and role, or by the Rehearsal Player, which loads them as modules.
+
 ## Table of Contents
 
 * [Build the Hello Cube Title](#build-the-hello-cube-title)
   * [Build Instructions for Linux Platform](#build-instructions-for-linux-platform)
+    * [Using CMake](#using-cmake)
   * [Build Instructions for Qt Platform](#build-instructions-for-qt-platform)
 * [Execute the Hello Cube Title](#execute-the-hello-cube-title)
   * [Execute from CLI](#execute-from-cli)
   * [Execute from Eclipse IDE](#execute-from-eclipse-ide)
+* [Continuous Integration](#continuous-integration)
 
 # Build the Hello Cube Title
 
@@ -28,7 +32,34 @@ These instructions are used to build the Hello Cube demo.
 
 First build the Magic Lantern SDK for the Linux platform (see [SDK Build Environment for Linux Platform](https://github.com/magic-lantern-studio/mle-documentation/wiki/SDK-Build-Environment-for-Linux-Platform)).
 
-To build the Hello Cube demo artifacts for the Linux platform, go to _$MLE_HOME/build/linux_. Run "**make -f Makefile.titles hellocube_install**". This will build and install the CubeStage, CubeSet, CubeRole and CubeActor components to the _$MLE_ROOT/lib/mle/inventor_ directory.
+To build the Hello Cube demo artifacts for the Linux platform, go to _$MLE_HOME/build/linux_ and run:
+~~~~~
+make -f Makefile.titles helloCube_install
+make -f Makefile.titles helloCubeProgram_install
+~~~~~
+
+The first builds and installs the CubeStage, CubeSet, CubeRole and CubeActor modules in the _$MLE_ROOT/lib/rehearsal_ directory. The second builds and installs the HelloCube program as _$MLE_ROOT/bin/rehearsal/helloCube_; it is linked with the stage, set and role, so `helloCubeProgram_install` installs them first. Both are built with CMake, in Release and Debug; the Debug modules have the postfix `d` (_CubeStaged.so_). `make -f Makefile.titles install` builds all the Linux titles, these included, and `helloCube_uninstall` and `helloCubeProgram_uninstall` remove what they installed.
+
+### Using CMake
+
+The Makefile runs two CMake projects, which can also be built by hand. Coin, SoXt, Motif and Xt must be found (see [CMake Build Instructions](CMake-Build-Instructions)). From the "_mle-titles_" directory:
+~~~~~
+cmake -S Titles/helloCube/rehearsal/build/linux -B build/helloCube \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX=$MLE_ROOT \
+    -DCMAKE_PREFIX_PATH="$MLE_ROOT;$COIN_ROOT;$SOXT_ROOT"
+cmake --build build/helloCube --parallel 4
+cmake --install build/helloCube
+
+cmake -S Titles/helloCube/rehearsal/build/linux/HelloCube -B build/helloCubeProgram \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX=$MLE_ROOT \
+    -DCMAKE_PREFIX_PATH="$MLE_ROOT;$COIN_ROOT;$SOXT_ROOT"
+cmake --build build/helloCubeProgram --parallel 4
+cmake --install build/helloCubeProgram
+~~~~~
+
+The program needs the Core libraries, the Runtime Engine and the loaders in $MLE_ROOT, the parts that the cube role and stage use (the Inventor stage, the 3D and 2D sets and roles, and the media references, from mle-parts), and the cube stage, set and role.
 
 ## Build Instructions for Qt Platform
 
@@ -64,12 +95,19 @@ There are two ways to execute the Hello Cube title, either from the Linux comman
 ### Execute from CLI
 
 To run from a command shell:
+~~~~~
+export LD_LIBRARY_PATH=$MLE_ROOT/lib/rehearsal:$MLE_ROOT/lib:$COIN_ROOT/lib:$SOXT_ROOT/lib
+export MLE_WORKPRINTS=$MLE_ROOT/include
+cd $MLE_HOME/Titles/helloCube/rehearsal
+$MLE_ROOT/bin/rehearsal/helloCube workprints/HelloCube.dwp
+~~~~~
 
-* export LD_LIBRARY_PATH=$MLE_ROOT/lib:$MLE_ROOT/lib/mle/inventor:/usr/local/lib
-* export MLE_WORKPRINTS=$MLE_ROOT/include
-* cd $MLE_HOME/Titles/helloCube/rehearsal
-* run "./build/linux/HelloCube/src/helloCube workprints/HelloCube.dwp"
-* you should see a green cube in a window
+You should see a green cube in a window of 640 by 480 pixels ("_Magic Lantern - Inventor Stage_"). Closing the window ends the title. The workprint is named relative to the current directory: run the program from _$MLE_HOME/Titles/helloCube/rehearsal_, or give the full path of _HelloCube.dwp_. If the workprint cannot be loaded (it is missing, or has an error), the program prints "_helloCube ERROR: cannot load the Digital Workprint ..._" and exits with the status 1.
+
+The Rehearsal Player plays the same workprint, loading the cube modules from _$MLE_ROOT/lib/rehearsal_:
+~~~~~
+$MLE_ROOT/bin/rehearsal/player workprints/HelloCube.dwp
+~~~~~
 
 #### Title Options
 
@@ -93,3 +131,7 @@ TBD
 ## Execute from QtCreator Run UI
 
 TBD
+
+# Continuous Integration
+
+[Continuous Integration Build (Ubuntu 24.04)](https://github.com/magic-lantern-studio/mle-titles/actions/workflows/continuous-integration-ubuntu-24.04.yml) builds the cube modules and then the HelloCube program, in Release and Debug. The unit tests run both the Rehearsal Player and the program on the workprint: the cube that they show and closing the window; for the program, workprints that are missing or have an error; for the player, the size and color of the cube and that it waits for events instead of spinning. See [Continuous Integration](Continuous-Integration).
