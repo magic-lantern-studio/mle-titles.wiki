@@ -19,6 +19,7 @@ The Null Title is a smoke test for Magic Lantern. The Null Title exercises a min
 * [Execute the Null Title](#execute-the-null-title)
   * [Execute from a Command Shell](#execute-from-a-command-shell)
   * [Execute from the Eclipse IDE](#execute-from-the-eclipse-ide)
+* [Unit Tests](#unit-tests)
 * [Continuous Integration](#continuous-integration)
 
 # Build the Null Title
@@ -219,6 +220,38 @@ The Digital Playprint is configured in the Run Configuration using the **Argumen
 ![Eclipse Run Configuration Arguments Tab](https://github.com/magic-lantern-studio/mle-titles/blob/master/Titles/null/linux/doc/Null-Title_Run-Configuration_Arguments-Tab_20250502.png)
 
 Pressing the **Run** button should execute the title and display an empty Stage.
+
+# Unit Tests
+
+The unit tests of the title are in "_Titles/test/linux/titleTest/testNull.cxx_" of mle-titles, with the other tests of the titles:
+
+| Test | What it checks |
+|------|----------------|
+| `NullMastering.MakesTheTitleFilesFromTheWorkprint` | the mastering tools make the files of the title from "_null.dwp_" (the ids, `null.BOM`, `mltables.cxx`, `mlchunk.cxx`, `mlchunk.h`, `null.py` and `null.dpp`) and end with status 0 |
+| `NullMastering.ToolsFailOnAWorkprintThatDoesNotExist` | the tools fail on a workprint that is missing |
+| `NullMastering.ToolsFailOnAWorkprintWithAnError` | the tools fail on a workprint with an error |
+| `NullRuntime.ShowsItsWindowAndStaysUp` | the title shows the window of the Stage, 640 by 480, and keeps it up until it is stopped |
+| `NullRuntime.EndsWhenTheWindowIsClosed` | closing the window ends the title |
+| `NullRuntime.WaitsForEventsInsteadOfSpinning` | the title does not use the processor while it waits |
+| `NullRuntime.PrintsItsUsageWithoutAPlayprint` | run without a Digital Playprint, it prints its usage |
+| `NullRuntime.PrintsItsUsageWithTwoPlayprints` | run with two, it prints its usage |
+| `NullRuntime.FailsOnAPlayprintThatDoesNotExist` | it ends with a status other than 0 |
+| `NullRuntime.FailsOnAFileThatIsNotAPlayprint` | it ends with a status other than 0 |
+
+The title is also played with the Rehearsal Player (see [Null Title for Rehearsal Player](Null-Title-for-Rehearsal-Player#unit-tests)).
+
+The tests run the installed title and mastering tools, so the SDK (Makefile.cmake), the titles (Makefile.titles) and the Test Title must be installed in $MLE_ROOT, and they need a display. They are built and run with _Makefile.tests_, from "_$MLE_HOME/build/linux_":
+~~~~
+$ make -f Makefile.tests titles-test_check_release
+~~~~
+
+which builds and installs the Test Title, builds the tests, and runs all of them (use `titles-test_check` for Release and Debug). To run only the Null tests, run ctest in the build directory:
+~~~~
+$ cd $MLE_HOME/Titles/test/linux/titleTest_release
+$ ctest -R "NullMastering|NullRuntime" --output-on-failure
+~~~~
+
+Under Xvfb, prefix the ctest command with `xvfb-run -a -s "-screen 0 1280x1024x24"` (_Makefile.tests_ does this when `xvfb-run` is installed). See [Unit Testing for Linux Platform](https://github.com/magic-lantern-studio/mle-documentation/wiki/Unit-Testing-for-Linux-Platform) for the dependencies and the CMake commands to build the tests by hand.
 
 # Continuous Integration
 
