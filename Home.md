@@ -9,6 +9,7 @@ The following titles (Magic Lantern applications) are available:
 * [Null Title](https://github.com/magic-lantern-studio/mle-titles/wiki/Null-Title-for-Linux-Platform) - Mastered Linux smoke test
 * [Null Title](https://github.com/magic-lantern-studio/mle-titles/wiki/Null-Title-for-Rehearsal-Player) - Rehearsal Player Linux smoke test
 * [Hello World Title](https://github.com/magic-lantern-studio/mle-titles/wiki/Hello-World-for-Linux-Platform) - Linux program that plays a workprint showing "Hello World!"
+* [Hello Cube Title](https://github.com/magic-lantern-studio/mle-titles/wiki/Hello-Cube-for-Linux-Platform) - Linux program and Rehearsal Player title with its own stage, set, role and actor, showing a green cube
 * [Test Title](https://github.com/magic-lantern-studio/mle-titles/wiki/Test-Title-for-Linux-Platform) - Rehearsal Player and Runtime Engine title with Actors, Roles and a Set, for the tests
 * [Moving Teapot Title](https://github.com/magic-lantern-studio/mle-titles/wiki/Moving-Teapot-Title-for-Linux-Platform) - Mastered Linux title with a spinning teapot
 
