@@ -9,6 +9,7 @@ The Hello World Title is a smoke test for Magic Lantern. This page discusses how
   * [Execution Instructions for Linux Platform](#execution-instructions-for-linux-platform)
   * [Execution Instructions for Windows Platform](#execution-instructions-for-windows-platform)
   * [Execution Instructions for Qt Platform](#execution-instructions-for-qt-platform)
+* [Unit Tests](#unit-tests)
 * [Continuous Integration](#continuous-integration)
 
 # Build the Hello World Title
@@ -51,6 +52,31 @@ TBD
 ## Execution Instructions for Qt Platform
 
 TBD
+
+# Unit Tests
+
+The unit tests of the title are in "_Titles/test/linux/titleTest_" of mle-titles, with the other tests of the titles. Two of them play the workprint with the Rehearsal Player, and 13 test the `LabelWidgetActor` and `LabelWidgetRole` modules that the player loads:
+
+| Test | What it checks |
+|------|----------------|
+| `HelloWorld.ThePlayerShowsTheLabel` | the player plays "_HelloWorld.dwp_" until it is stopped: it shows a window of 640 by 480 pixels, with a picture that is not blank (the text on its background) and no DWP input error |
+| `HelloWorldEnding.ThePlayerEndsWhenTheWindowIsClosed` | closing the window ends the player, with status 0 |
+| `LabelWidgetTest` (13) | the actor starts with its defaults; its properties (`id`, `position` and `text`, which may be empty) are read back as they are set, and a property that is not known changes nothing; the role starts with a default label, is attached to its actor, and ignores an attribute that is not known; `init` puts the properties in the scene graph, and a new text or position changes it; an edit of the text or the position reaches the role; the role keeps an empty label when it has no text |
+
+The tests of the program that runs the title with the Runtime Engine are on [Hello World for Linux Platform](Hello-World-for-Linux-Platform#unit-tests).
+
+The tests run the installed player and modules, so the SDK (Makefile.cmake) and the titles (Makefile.titles) must be installed in $MLE_ROOT, and they need a display. They are built and run with _Makefile.tests_, from "_$MLE_HOME/build/linux_":
+~~~~
+$ make -f Makefile.tests titles-test_check_release
+~~~~
+
+which builds and installs the Test Title, builds the tests, and runs all of them (use `titles-test_check` for Release and Debug). To run only these tests, run ctest in the build directory:
+~~~~
+$ cd $MLE_HOME/Titles/test/linux/titleTest_release
+$ ctest -R "LabelWidgetTest|HelloWorld\.ThePlayer|HelloWorldEnding\.ThePlayer" --output-on-failure
+~~~~
+
+Under Xvfb, prefix the ctest command with `xvfb-run -a -s "-screen 0 1280x1024x24"` (_Makefile.tests_ does this when `xvfb-run` is installed). The player must be of the same build type as the modules (a Debug player loads the Debug modules). See [Unit Testing for Linux Platform](https://github.com/magic-lantern-studio/mle-documentation/wiki/Unit-Testing-for-Linux-Platform) for the dependencies and the CMake commands to build the tests by hand, and [Continuous Integration](Continuous-Integration#coverage-results) for how much of the title the tests cover.
 
 # Continuous Integration
 
