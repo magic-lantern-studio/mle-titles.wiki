@@ -20,9 +20,9 @@ The title is in the "_Titles/test/linux/testTitle_" directory of mle-titles. Unl
 |------|----------|
 | `workprints/testTitle.dwp` | the Digital Workprint |
 | `src/TestTitle.h` | the declarations of the Actor, Role and Set, and the function that records |
-| `src/TestActor.cpp` | `TestActor`, with an integer property `id` |
-| `src/TestRole.cpp` | `TestRole`, a Role that records each frame |
-| `src/TestSet.cpp` | `TestSet`, a Set that records the Roles attached to it |
+| `src/TestTitleActor.cpp` | `TestTitleActor`, with an integer property `id` |
+| `src/TestTitleRole.cpp` | `TestTitleRole`, a Role that records each frame |
+| `src/TestTitleSet.cpp` | `TestTitleSet`, a Set that records the Roles attached to it |
 | `src/main.cpp`, `src/title.cpp`, `src/callback.cpp`, `src/callback.h` | the program: it loads the Digital Playprint and runs the title loop (a copy of the program of the Null Title) |
 | `CMakeLists.txt` | the runtime variant: masters the workprint and builds the title |
 | `rehearsal/CMakeLists.txt` | the rehearsal variant: builds the Actor, Role and Set as modules |
@@ -33,8 +33,8 @@ The workprint has a Stage (`MleIvStage`, the Inventor Stage, a window of 640 by 
 
 | Actor | `id` | Role |
 |-------|------|------|
-| `first` | 1 | `TestRole` on `theSet` |
-| `second` | 2 | `TestRole` on `theSet` |
+| `first` | 1 | `TestTitleRole` on `theSet` |
+| `second` | 2 | `TestTitleRole` on `theSet` |
 | `third` | 3 | none |
 
 ## What the Title Records
@@ -74,7 +74,7 @@ role 2 2
 
 # Rehearsal Player Variant
 
-The Rehearsal Player plays the Digital Workprint directly. The Actor, Role and Set are loaded by the player as modules, by the name of their class: `TestActor`, `TestRole` and `TestSet`.
+The Rehearsal Player plays the Digital Workprint directly. The Actor, Role and Set are loaded by the player as modules, by the name of their class: `TestTitleActor`, `TestTitleRole` and `TestTitleSet`. The names begin with `TestTitle` because the player loads a class by its name from "_$MLE_ROOT/lib/rehearsal_", where the unit tests of the Runtime Engine also have a `TestActor` of their own.
 
 ## Build for the Rehearsal Player
 
@@ -88,7 +88,7 @@ cmake --build build/testTitleRehearsal --parallel 4
 cmake --install build/testTitleRehearsal
 ~~~~~
 
-This installs `TestActor.so`, `TestRole.so` and `TestSet.so` in "_$MLE_ROOT/lib/rehearsal_". A Debug build has the postfix `d` (`TestActord.so`). The workprint is not mastered.
+This installs `TestTitleActor.so`, `TestTitleRole.so` and `TestTitleSet.so` in "_$MLE_ROOT/lib/rehearsal_". A Debug build has the postfix `d` (`TestTitleActord.so`). The workprint is not mastered.
 
 ## Execute with the Rehearsal Player
 
@@ -130,7 +130,7 @@ Building does these steps, which are those of [Null Title for Linux Platform](Nu
 
 `testTitle` and `testTitle.dpp` are installed in "_$MLE_ROOT/bin/runtime_".
 
-A class of the title needs, in the runtime variant, its own `getProperty` and `setProperty` (the generated tables call them); `TestActor` defines them for both variants.
+A class of the title needs, in the runtime variant, its own `getProperty` and `setProperty` (the generated tables call them); `TestTitleActor` defines them for both variants.
 
 ## Execute with the Runtime Engine
 
