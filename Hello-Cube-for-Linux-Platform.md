@@ -25,6 +25,7 @@ The title is played by the HelloCube program (`helloCube`), which is linked with
 * [Execute the Hello Cube Title](#execute-the-hello-cube-title)
   * [Execute from CLI](#execute-from-cli)
   * [Execute from Eclipse IDE](#execute-from-eclipse-ide)
+* [Unit Tests](#unit-tests)
 * [Continuous Integration](#continuous-integration)
 
 # Build the Hello Cube Title
@@ -134,6 +135,31 @@ TBD
 ## Execute from QtCreator Run UI
 
 TBD
+
+# Unit Tests
+
+The unit tests of the title are in "_Titles/test/linux/titleTest_" of mle-titles, with the other tests of the titles: "_testCube.cxx_" tests the classes of the title, and "_testHelloCube.cxx_" runs the title. There are 31 of them:
+
+| Tests | Number | What they check |
+|-------|-------:|-----------------|
+| `CubeActorTest` | 8 | the `CubeActor` starts as a green unit cube at the origin; its properties are read back as they are set, and a property that is not known changes nothing; its `CubeRole` starts red and with its cube; `init` puts the properties in the scene graph, and new values or an edit of a property change it; a geometry or color with fewer than three values is left out |
+| `CubeSetTest` | 8 | the `CubeSet` is added to the stage and leaves it when it is deleted; the camera is perspective until the switch is changed, and the headlight follows it; a Role attached to the Set, or to another Role, is in the right place of its scene graph; the position is a property, and a property that is not known changes nothing |
+| `CubeStageTest` | 5 | the `CubeStage` has its window on the display and gives its platform data; the size is a property; the events are left to the viewer; the stage renders its Sets |
+| `HelloCube` | 6 | the Rehearsal Player plays "_HelloCube.dwp_": it shows a green cube that does not fill the 640 by 480 window, a bigger cube shows more pixels, and the color of the workprint is the color of the cube; closing the window ends the player; the player waits for events instead of spinning; it fails on a workprint that names a Stage that does not exist |
+| `HelloCubeProgram` | 4 | the `helloCube` program shows the cube and plays until it is stopped; it fails on a workprint that does not exist and on one with an error; closing the window ends it |
+
+They run the installed player and program and the cube modules, so the SDK (Makefile.cmake) and the titles (Makefile.titles) must be installed in $MLE_ROOT, and they need a display. They are built and run with _Makefile.tests_, from "_$MLE_HOME/build/linux_":
+~~~~
+$ make -f Makefile.tests titles-test_check_release
+~~~~
+
+which builds and installs the Test Title, builds the tests, and runs all of them (use `titles-test_check` for Release and Debug). To run only the Hello Cube tests, run ctest in the build directory:
+~~~~
+$ cd $MLE_HOME/Titles/test/linux/titleTest_release
+$ ctest -R "CubeActorTest|CubeSetTest|CubeStageTest|HelloCube" --output-on-failure
+~~~~
+
+Under Xvfb, prefix the ctest command with `xvfb-run -a -s "-screen 0 1280x1024x24"` (_Makefile.tests_ does this when `xvfb-run` is installed). Run the tests one at a time, as ctest does by default: the ones that take a picture of the window share the display. See [Unit Testing for Linux Platform](https://github.com/magic-lantern-studio/mle-documentation/wiki/Unit-Testing-for-Linux-Platform) for the dependencies and the CMake commands to build the tests by hand, and [Continuous Integration](Continuous-Integration#coverage-results) for how much of the title the tests cover.
 
 # Continuous Integration
 
