@@ -8,6 +8,7 @@ The Null Title is a smoke test for Magic Lantern. The Null Title exercises a min
   * [Execution Instructions for Windows Platform](#execution-instructions-for-windows-platform)
     * [Troubleshooting in Windows](#troubleshooting-in-windows)
   * [Execution Instructions for Eclipse IDE](#execution-instructions-for-eclipse-ide)
+* [Unit Tests](#unit-tests)
 * [Continuous Integration](#continuous-integration)
 
 # Build the Null Title
@@ -107,6 +108,28 @@ It is possible to execute the Null Title from the Eclipse IDE. To do so you will
 ### Eclipse Run Configuration - Environment Panel
 
 ![Environment Panel Run Configuration](https://github.com/magic-lantern-studio/mle-titles/blob/master/Titles/null/rehearsal/doc/Null_Title_Rehearsal_Player_Eclipse_Run_Configuration_v3.png)
+
+# Unit Tests
+
+The unit tests of the title are in "_Titles/test/linux/titleTest/testNull.cxx_" of mle-titles, with the other tests of the titles:
+
+| Test | What it checks |
+|------|----------------|
+| `NullRehearsal.PlaysTheWorkprint` | the Rehearsal Player plays "_null.dwp_" until it is stopped: it shows the window of the Stage, 640 by 480, with no DWP input error and no error message |
+| `NullRehearsal.EndsWhenTheWindowIsClosed` | closing the window ends the player, with status 0 |
+
+They run the installed player, so the SDK (Makefile.cmake), the titles (Makefile.titles) and the Test Title must be installed in $MLE_ROOT, and they need a display. They are built and run with _Makefile.tests_, from "_$MLE_HOME/build/linux_":
+~~~~
+$ make -f Makefile.tests titles-test_check_release
+~~~~
+
+which builds and installs the Test Title, builds the tests, and runs all of them (use `titles-test_check` for Release and Debug). To run only the Null tests, run ctest in the build directory:
+~~~~
+$ cd $MLE_HOME/Titles/test/linux/titleTest_release
+$ ctest -R NullRehearsal --output-on-failure
+~~~~
+
+Under Xvfb, prefix the ctest command with `xvfb-run -a -s "-screen 0 1280x1024x24"` (_Makefile.tests_ does this when `xvfb-run` is installed). See [Unit Testing for Linux Platform](https://github.com/magic-lantern-studio/mle-documentation/wiki/Unit-Testing-for-Linux-Platform) for the dependencies and the CMake commands to build the tests by hand.
 
 # Continuous Integration
 
