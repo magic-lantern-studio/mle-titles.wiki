@@ -10,6 +10,7 @@ The Moving Teapot Title is a smoke test for Magic Lantern. This page discusses h
   * [Execution Instructions for Windows Platform](#execution-instructions-for-windows-platform)
   * [Execution Instructions for Qt Platform](#execution-instructions-for-qt-platform)
   * [Execution Instructions for Eclipse IDE](#execution-instructions-for-eclipse-ide)
+* [Unit Tests](#unit-tests)
 * [Continuous Integration](#continuous-integration)
 
 # Build the Moving Teapot Title
@@ -83,6 +84,25 @@ It is possible to execute the mtea Title from the Eclipse IDE. To do so you will
 ### Eclipse Run Configuration - Environment Panel
 
 ![Run Configuration Environment Panel](https://github.com/magic-lantern-studio/mle-titles/blob/master/Titles/mtea/doc/Mtea_Title_Rehearsal_Player_Eclipse_Run_Configuration_v3.png)
+
+# Unit Tests
+
+The Moving Teapot Title has no unit tests yet: the tests of the titles ("_Titles/test/linux/titleTest_", built and run with _Makefile.tests_) play the workprints of the [Null Title](Null-Title-for-Rehearsal-Player#unit-tests), the HelloWorld title and the HelloCube title with the Rehearsal Player, but not this one. Nothing in the continuous integration plays it either; only the build of the SpinnerActor is checked.
+
+To check the title by hand, play it for five seconds. With the title built and installed as in [Build Instructions for Linux Platform](#build-instructions-for-linux-platform), and the player running in "_$MLE_HOME/Titles/mtea/src_" (use `xvfb-run -a -s "-screen 0 1280x1024x24"` before `timeout` when there is no display):
+~~~~
+$ export LD_LIBRARY_PATH=$MLE_ROOT/lib/rehearsal:$MLE_ROOT/lib:$COIN_ROOT/lib:$SOXT_ROOT/lib:$SIMAGE_ROOT/lib
+$ export MLE_WORKPRINTS=$MLE_ROOT/include
+$ cd $MLE_HOME/Titles/mtea/src
+$ COIN_DEBUG_DL=1 timeout 5 $MLE_ROOT/bin/rehearsal/player mtea.dwp > mtea.log 2>&1; echo $?
+124
+$ grep -c '"libsimage.so" success' mtea.log
+1
+$ grep -ciE "Coin (error|warning).*texture|DWP input error" mtea.log
+0
+~~~~
+
+The status 124 means that the player was still running when `timeout` stopped it; the other two lines show that Coin loaded simage and that there was no texture or workprint error. The player must be the Release one when the SpinnerActor is a Release module (see the troubleshooting note under [Execution Instructions for Linux Platform](#execution-instructions-for-linux-platform)).
 
 # Continuous Integration
 
