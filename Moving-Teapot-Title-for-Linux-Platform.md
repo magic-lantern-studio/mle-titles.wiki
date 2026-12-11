@@ -11,6 +11,7 @@ The runtime title is in the "_Titles/mtea/linux_" directory of mle-titles. It is
   * [Using CMake](#using-cmake)
   * [Mastering the Title](#mastering-the-title)
 * [Execute the Moving Teapot Title](#execute-the-moving-teapot-title)
+* [Unit Tests](#unit-tests)
 * [Continuous Integration](#continuous-integration)
 
 # The Title
@@ -146,6 +147,27 @@ A spinning teapot is displayed.
 The Digital Playprint keeps the absolute path of "_teapot.iv_" from the time it was mastered, so the source tree must stay where it was. The texture is found relative to "_teapot.iv_".
 
 To check that Coin finds simage, set `COIN_DEBUG_DL=1`: Coin then prints the libraries it tries to load, and `"libsimage.so" success` when it has loaded simage. Under Xvfb, with Mesa's software OpenGL, the colours of the texture can be drawn wrongly, in stripes of red, green and blue; on a display with hardware OpenGL, the texture looks right.
+
+# Unit Tests
+
+The Moving Teapot Title has no unit tests yet: the tests of the titles ("_Titles/test/linux/titleTest_", built and run with _Makefile.tests_) cover the [Null Title](Null-Title-for-Linux-Platform#unit-tests), the HelloWorld title, the HelloCube title and the Test Title, but not this one.
+
+What checks it is a smoke test in the continuous integration build. After the title and simage are installed, it runs the title for five seconds under Xvfb and checks that:
+
+* the title is still running when it is stopped (`timeout` ends it with the status 124),
+* Coin loaded simage (`"libsimage.so" success` in the output of `COIN_DEBUG_DL=1`), and
+* Coin reported no error or warning about the texture.
+
+To run the same check by hand, with the title installed as in [Execute the Moving Teapot Title](#execute-the-moving-teapot-title) (use `xvfb-run -a -s "-screen 0 1280x1024x24"` before `timeout` when there is no display):
+~~~~
+$ export LD_LIBRARY_PATH=$MLE_ROOT/lib/runtime:$MLE_ROOT/lib:$COIN_ROOT/lib:$SOXT_ROOT/lib:$SIMAGE_ROOT/lib
+$ COIN_DEBUG_DL=1 timeout 5 $MLE_ROOT/bin/runtime/mtea $MLE_ROOT/bin/runtime/mtea.dpp > mtea.log 2>&1; echo $?
+124
+$ grep -c '"libsimage.so" success' mtea.log
+1
+$ grep -ciE "Coin (error|warning).*texture" mtea.log
+0
+~~~~
 
 # Continuous Integration
 
