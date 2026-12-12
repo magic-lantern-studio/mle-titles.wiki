@@ -43,6 +43,10 @@ TBD
 
 To become familiar with Magic Lantern, begin browsing at [Magic Lantern Documentation](https://github.com/magic-lantern-studio/mle-documentation/wiki/Magic-Lantern-Documentation).
 
+## API Reference
+
+The [API reference](https://magic-lantern-studio.github.io/mle-titles/) describes the sources of the Linux example titles. It is also available as Unix manual pages.
+
 ## Legacy Documentation [Deprecated]
 
 Legacy documentation can still be found on the SourceForge wiki at:
